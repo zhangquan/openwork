@@ -1,0 +1,34 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  gap: 0.75rem;
+  background: linear-gradient(135deg, rgba(82, 196, 26, 0.1) 0%, rgba(82, 196, 26, 0.05) 100%);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.logoIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(82, 196, 26, 0.15);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+  color: #52c41a;
+}
+
+.logoText {
+  margin: 0 !important;
+  background: linear-gradient(135deg, #52c41a 0%, #389e0d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 600 !important;
+} 

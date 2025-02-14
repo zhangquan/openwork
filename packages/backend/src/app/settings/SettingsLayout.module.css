@@ -1,0 +1,57 @@
+.layout {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f6f8fc 0%, #ffffff 100%);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.contentWrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+}
+
+.backButton {
+  font-size: 14px;
+  padding: 4px 0;
+  color: rgba(0, 0, 0, 0.45);
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  color: var(--ant-primary-color);
+  transform: translateX(-4px);
+}
+
+@media (max-width: 768px) {
+  .contentWrapper {
+    padding: 24px 16px;
+    margin: 0 16px;
+    border-radius: 12px;
+  }
+  
+  .content {
+    padding: 16px 0;
+  }
+} 

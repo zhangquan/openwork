@@ -1,0 +1,24 @@
+{
+  "name": "root",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "start_py": "cd packages/pyapi && python -m app",
+    "start_py_rpc": "cd packages/pyapi && python start_rpc",
+    "start_ts": "cd packages/nextjs && npm run dev",
+    "build_db": "cd packages/nextjs && npx prisma migrate reset",
+    "clear_db": "cd packages/nextjs && rm -f ../../../storage/backent_dev.db"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "^0.2.44",
+    "langchain": "^0.3.15",
+    "pdfjs-dist": "^4.10.38"
+  }
+}

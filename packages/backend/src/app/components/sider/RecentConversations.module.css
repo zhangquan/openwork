@@ -1,0 +1,99 @@
+.container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu {
+  background: transparent !important;
+  border: none !important;
+  flex: 1;
+}
+
+.menu :global(.ant-menu-submenu-title) {
+  height: 48px !important;
+  line-height: 48px !important;
+  margin: 4px 0 !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
+.menu :global(.ant-menu-item) {
+  height: 44px !important;
+  line-height: 44px !important;
+  margin: 4px 0 !important;
+  border-radius: 8px !important;
+  padding-right: 16px !important;
+}
+
+.menu :global(.ant-menu-item:hover) {
+  background: rgba(82, 196, 26, 0.1) !important;
+}
+
+.menu :global(.ant-menu-item-selected) {
+  background: rgba(82, 196, 26, 0.15) !important;
+  color: #52c41a !important;
+}
+
+.itemWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.itemWrapper a {
+  flex: 1;
+  color: rgba(0, 0, 0, 0.88);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.itemWrapper a.active {
+  color: #1677ff;
+  font-weight: 500;
+}
+
+.actionContainer {
+  display: none;
+  margin-left: 8px;
+}
+
+.itemWrapper:hover .actionContainer {
+  display: flex;
+  align-items: center;
+}
+
+.actionIcon {
+  padding: 4px;
+  border-radius: 4px;
+  color: rgba(0, 0, 0, 0.45);
+  transition: all 0.3s;
+}
+
+.actionIcon:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.loading {
+  padding: 24px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.error {
+  padding: 24px;
+  text-align: center;
+  color: #ff4d4f;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: rgba(0, 0, 0, 0.45);
+}
+

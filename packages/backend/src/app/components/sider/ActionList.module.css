@@ -1,0 +1,130 @@
+.menuContainer {
+  display: flex;
+  flex-direction: column;
+
+}
+
+.topSection {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  background: transparent !important;
+  border: none !important;
+  border-inline-end: none !important;
+}
+
+.container :global(.ant-menu-item) {
+  height: 44px !important;
+  line-height: 44px !important;
+  margin: 4px 0 !important;
+  border-radius: 8px !important;
+  transition: all 0.3s !important;
+}
+
+.container :global(.ant-menu-item:hover) {
+  background: rgba(82, 196, 26, 0.1) !important;
+  color: #52c41a !important;
+}
+
+.container :global(.ant-menu-item-selected) {
+  background: #52c41a !important;
+}
+
+.container :global(.ant-menu-item-selected a) {
+  color: white !important;
+}
+
+.container :global(.anticon) {
+  font-size: 18px !important;
+}
+
+.container :global(.ant-menu-item-group-list) {
+  padding: 0 8px !important;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  height: 40px;
+  padding: 0 24px;
+  border: none;
+  background: transparent;
+}
+
+.button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.icon {
+  margin-right: 12px;
+}
+
+.newTag {
+  background: #1677ff;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+.newChatButton {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.newChatButton:hover {
+  color: inherit;
+}
+
+.advancedMenu {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.settingsMenu {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+}
+
+.settingsItem {
+  margin-bottom: 8px !important;
+}
+
+.bottomMenu {
+  margin-top: auto;
+  padding: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.06) !important;
+  background: white !important;
+}
+
+.bottomMenu :global(.ant-menu-item) {
+  height: 40px !important;
+  line-height: 40px !important;
+  opacity: 0.85;
+  margin: 4px 0 !important;
+}
+
+.bottomMenu :global(.anticon) {
+  font-size: 16px !important;
+}
+
+.divider {
+  margin: 8px 0 !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+} 

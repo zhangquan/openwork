@@ -1,0 +1,26 @@
+---
+description: Database usage guidelines and requirements
+globs: *.ts, *.py
+---
+
+# Database Guidelines
+
+## Database Systems
+- **SQLite**: Primary relational database for structured data
+- **Milvus**: Vector database for embeddings storage
+
+## Usage Guidelines
+### SQLite
+- Use for all structured data storage
+- Implement proper migrations for schema changes
+- Access through Prisma in Next.js backend
+
+### Milvus
+- Use for all vector embeddings storage
+- Implement proper indexing for efficient similarity search
+- Maintain proper backup procedures
+
+## Data Type Mapping
+- Structured data → SQLite
+- Vector embeddings → Milvus
+- User data → SQLite via Prisma 

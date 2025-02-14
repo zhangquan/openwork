@@ -1,0 +1,225 @@
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #fff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 8px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  color: #262626;
+}
+
+.header :global(.ant-switch) {
+  min-width: 80px;
+  height: 28px;
+  padding: 0 8px;
+}
+
+.header :global(.ant-switch-handle) {
+  height: 24px;
+  width: 24px;
+}
+
+.header :global(.ant-switch-checked .ant-switch-handle) {
+  left: calc(100% - 24px - 2px);
+}
+
+.form {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+}
+
+.editorWrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.editorContainer {
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: white;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  border: none !important;
+  background: #fafafa !important;
+  padding: 8px !important;
+  border-bottom: 1px solid #d9d9d9 !important;
+  margin-bottom: 0 !important;
+}
+
+.editor {
+  padding: 16px !important;
+  min-height: 300px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.editor :global(.public-DraftStyleDefault-block) {
+  margin: 0.5em 0;
+}
+
+.editor :global(.public-DraftEditor-content) {
+  min-height: 300px;
+}
+
+.markdownEditor {
+  min-height: 300px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  border: none;
+  resize: none;
+}
+
+.richEditor {
+  min-height: 300px;
+  cursor: text;
+}
+
+/* Form controls styling */
+.form :global(.ant-form-item-label) {
+  padding-bottom: 8px;
+}
+
+.form :global(.ant-form-item-label > label) {
+  font-size: 14px;
+  font-weight: 500;
+  color: #262626;
+}
+
+.form :global(.ant-input) {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.form :global(.ant-input:hover) {
+  border-color: #40a9ff;
+}
+
+.form :global(.ant-input:focus) {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.form :global(.ant-btn) {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.form :global(.ant-btn-primary) {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.form :global(.ant-btn-primary:hover) {
+  background: #40a9ff;
+  border-color: #40a9ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.25);
+}
+
+.markdownPreview {
+  padding: 16px;
+  min-height: 400px;
+  background: #fff;
+  overflow-y: auto;
+}
+
+.markdownPreview :global(h1),
+.markdownPreview :global(h2),
+.markdownPreview :global(h3),
+.markdownPreview :global(h4),
+.markdownPreview :global(h5),
+.markdownPreview :global(h6) {
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.markdownPreview :global(p) {
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.markdownPreview :global(ul),
+.markdownPreview :global(ol) {
+  margin-bottom: 16px;
+  padding-left: 24px;
+}
+
+.markdownPreview :global(code) {
+  background: #f5f5f5;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+}
+
+.markdownPreview :global(pre) {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.markdownPreview :global(pre code) {
+  background: none;
+  padding: 0;
+}
+
+.markdownPreview :global(blockquote) {
+  margin: 0 0 16px;
+  padding: 0 16px;
+  color: #666;
+  border-left: 4px solid #ddd;
+}
+
+.markdownPreview :global(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.markdownPreview :global(th),
+.markdownPreview :global(td) {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.markdownPreview :global(th) {
+  background: #f5f5f5;
+}
+
+.content {
+  font-family: monospace;
+  resize: vertical;
+}
+
+.content:focus {
+  outline: none;
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+} 

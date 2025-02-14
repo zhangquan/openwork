@@ -1,0 +1,81 @@
+.root {
+  height: 100%;
+}
+
+.html {
+  height: 100vh;
+  overflow: hidden;
+}
+
+.body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  transition: all 0.3s;
+  background: #fafafa;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sider {
+  background: white !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  height: 100vh;
+
+  z-index: 100;
+  overflow: auto;
+  transition: all 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.sider::-webkit-scrollbar {
+  width: 0px;
+}
+
+.sider::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.container {
+
+  height: 100%;
+  padding: 1.25rem;
+  position: relative;
+  overflow: auto;
+}
+
+.container::-webkit-scrollbar {
+  width: 0px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.1);
+  border-radius: 3px;
+}
+
+.pageContainer {
+  height: 100vh;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.contentContainer {
+  height: 100vh;
+  overflow-y: auto;
+  transition: all 0.3s;
+  background: #fafafa;
+}
+
+.divider {
+  margin: 1rem 0 !important;
+  border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.layout {
+  min-height: 100vh;
+} 

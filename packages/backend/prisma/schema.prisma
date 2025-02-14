@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../../../storage/backent_dev.db"
+}
+
+enum ModelType {
+  llm
+  embedding
+}
+
+model Conversation {
+  id          Int       @id @default(autoincrement())
+  name        String?   // 会话名称
+  messages    Message[] // 会话中的消息
+  settings    ConversationSettings?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model ConversationSettings {
+  id             Int          @id @default(autoincrement())
+  modelId        Int          @default(1)
+  temperature    Float        @default(0.7)    // 温度参数，控制输出的随机性
+  maxTokens      Int?                          // 最大令牌数限制
+  topP           Float        @default(1.0)    // Top P 采样
+  topK           Int?                          // Top K 采样
+  presencePenalty Float       @default(0.0)    // 存在惩罚
+  frequencyPenalty Float      @default(0.0)    // 频率惩罚
+  systemPrompt   String?                       // 系统提示词
+  stop           String?                       // 停止词，用逗号分隔
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  conversationId Int          @unique
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Message {
+  id             Int          @id @default(autoincrement())
+  role           String       // 消息角色(system/user/assistant)
+  content        String       // 消息内容
+  conversation   Conversation @relation(fields: [conversationId], references: [id])
+  conversationId Int          // 所属会话
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+
+model Document {
+  id          Int      @id @default(autoincrement())
+  title       String   // 文档标题
+  content     String?  // 文档内容（可选，用于纯文本内容）
+  summary     String?  // 文档摘要
+  filePath    String?  // 文件存储路径
+  fileName    String?  // 原始文件名
+  fileSize    Int?     // 文件大小（字节）
+  fileType    String?  // 文件类型
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  isDeleted   Boolean  @default(false)
+  tags        String?  // 文档标签，用逗号分隔
+  hashId      String   // 文档内容的MD5哈希值
+  
+  // 文档处理状态相关字段
+  processingStatus String @default("NONE")  // 处理状态: NONE/PENDING/PROCESSING/PROCESSED/FAILED
+  contentSummary   String?   // 内容摘要(前100字符)
+  contentLength    Int?      // 内容总长度
+  chunksCount      Int?      // 分块数量
+  processingError  String?   // 处理错误信息
+  processingMeta   String?   // 处理元数据(JSON字符串)
+  embeddingCreatedAt DateTime?  // 嵌入创建时间
+  embeddingUpdatedAt DateTime?  // 嵌入更新时间
+}
+
+// User model for storing user information
+model User {
+  id              Int       @id @default(autoincrement())
+  username        String    @unique
+  displayName     String?
+  email           String?   @unique
+  avatar          String?
+  theme           String?   @default("light")
+  settings        Settings?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+}
+
+model Settings {
+  id                Int      @id @default(autoincrement())
+  initialized       Boolean  @default(false)
+
+  // User relation
+  user             User?    @relation(fields: [userId], references: [id])
+  userId           Int?     @unique
+
+  // RAG 配置
+  vectorDb         String   @default("chroma")
+  // 嵌入模型设置
+  embeddingModel   ProviderModel? @relation("EmbeddingModel", fields: [embeddingModelId], references: [id])
+  embeddingModelId Int?
+  embeddingProvider ProviderSetting? @relation("EmbeddingProvider", fields: [embeddingProviderId], references: [id])
+  embeddingProviderId Int?
+  chunkSize        Int      @default(1000)
+  overlap          Int      @default(200)
+  radius           Float    @default(0.6)
+  ragType          String   @default("naiverag")
+  // 其他设置
+  speechModel      String   @default("whisper")
+  transcriptionModel String  @default("whisper")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+// 提供商基础配置
+model ProviderSetting {
+  id             Int      @id @default(autoincrement())
+  provider       String   @unique // AI provider (e.g., 'openai', 'ollama')
+  isDefault      Boolean  @default(false) // 是否为默认提供商
+  // 基础配置
+  apiEndpoint    String?  // 自定义API端点
+  apiKey         String?  // API密钥
+  isEnabled      Boolean  @default(true) // 是否启用该提供商
+  isLocal        Boolean  @default(false) // 是否为本地提供商
+  isInstalled    Boolean? @default(false) // 是否已安装（针对本地提供商）
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  // 关联的模型
+  models         ProviderModel[]
+  // 作为嵌入提供商的设置
+  embeddingSettings Settings[] @relation("EmbeddingProvider")
+}
+
+// 提供商支持的模型
+model ProviderModel {
+  id             Int      @id @default(autoincrement())
+  name           String   // 模型名称
+  displayName    String?  // 显示名称
+  description    String?  // 模型描述
+  type           ModelType // 模型类型 (llm/embedding)
+  contextLength  Int?     // 上下文长度
+  pricing        Json?    // 价格信息
+  isInstalled    Boolean? @default(false) // 是否已安装（针对本地模型）
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  isDefault      Boolean?  @default(false) // 是否为默认模型
+  // 关联的提供商设置
+  providerSetting ProviderSetting @relation(fields: [providerId], references: [id])
+  providerId      Int
+  // 作为嵌入模型的设置
+  embeddingSettings Settings[] @relation("EmbeddingModel")
+
+  @@unique([providerId, name], name: "providerId_name")
+}
+

@@ -1,0 +1,89 @@
+---
+description: Project structure and core architecture overview
+globs: *.ts, *.py
+---
+```
+# Project Structure and Core Architecture
+
+## Directory Structure
+```
+packages/
+├── nextjs/     # NextJS frontend & Node services
+│   └── src/
+│       ├── app/        # Next.js app router
+│       ├── lib/        # Shared utilities
+│       └── types/      # TypeScript definitions
+├── desktop/    # Desktop application
+└── pyapi/      # Python API services
+    ├── api/           # API endpoints & route definitions
+    ├── api_rpc/       # RPC communication layer
+    ├── agent/        # AI agent implementations
+    ├── model/        # AI model implementations
+    ├── service/      # Business logic & service layer
+    ├── db/           # Database models & operations
+    ├── config/       # Configuration files
+    ├── lib/          # Shared utilities & helpers
+    ├── storage/      # Data storage & file management
+    ├── backup/       # Backup related functionality
+    ├── tests/        # Unit & integration tests
+    └── app.py        # Main application entry point
+    
+## Key Files
+- pyproject.toml     # Python project configuration
+- requirements.txt   # Python dependencies
+- poetry.lock       # Poetry dependency lock file
+- README.md         # Project documentation
+
+# Project Structure and Core Architecture
+
+
+
+## Run Commands
+### Start Frontend
+```bash
+cd packages/backend && npm run dev
+```
+
+### Start Python Backend
+```bash
+cd packages/pyapi && python -m app.py
+```
+
+## Python Import Rules
+
+### Import Structure
+```python
+# 1. Standard library imports
+import os
+import sys
+from typing import List, Optional
+
+# 2. Third-party imports
+import fastapi
+from pydantic import BaseModel
+
+# 3. Local application imports
+from api.agent_api import AgentAPI
+from service.agent_service import AgentService
+from db.models import Document
+```
+
+## Core Architecture Components
+- **Frontend**: Next.js + Ant Design 
+- **Backend**: Python API Server
+- **Communication**: Node.js ↔️ Python via FastAPI
+- **Styling**: CSS Modules (No Tailwind)
+- **State**: Server-side first, minimal client state
+- **User Model**: Single-user local application 
+
+## Run Commands
+### Start Frontend
+```bash
+cd packages/backend && npm run dev
+```
+
+### Start Python Backend
+```bash
+cd packages/pyapi && python -m app
+```
+```

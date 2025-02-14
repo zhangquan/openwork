@@ -1,0 +1,192 @@
+.header {
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff !important;
+  height: 64px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 1;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerTitle {
+  margin: 0 !important;
+  color: #1a1a1a;
+  font-weight: 600 !important;
+  font-size: 24px !important;
+}
+
+.mainLayout {
+  height: calc(100vh - 64px);
+  padding: 24px;
+  background: #f5f8fa;
+  overflow: hidden;
+}
+
+.content {
+  height: 100%;
+  display: flex;
+  gap: 24px;
+  background: transparent;
+}
+
+.graph_container {
+  position: relative;
+  flex: 1;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  min-height: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.graph_container > div {
+  width: 100%;
+  height: 100%;
+}
+
+.docPanel {
+  width: 380px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.docPanel.collapsed {
+  width: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+}
+
+.docPanelContent {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.docPanelHeader {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+.docPanelTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px;
+}
+
+.statsCard {
+  margin-bottom: 16px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.statsCard :global(.ant-card-body) {
+  padding: 16px;
+}
+
+.statItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.selectedNodeInfo {
+  padding: 8px 0;
+}
+
+.sectionTitle {
+  display: block;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+}
+
+.nodeDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.nodeDetail :global(.ant-typography) {
+  line-height: 1.5;
+}
+
+.docCard {
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.docCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.docCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.docCardTitle {
+  font-weight: 500;
+  color: #1a1a1a;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docCardContent {
+  color: #595959;
+}
+
+.docCardTags {
+  margin-bottom: 8px;
+}
+
+.docCardMeta {
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.docCardLink {
+  display: block;
+  text-align: right;
+}
+
+.buttonWrapper :global(.ant-btn-primary) {
+  background: #1677ff;
+}

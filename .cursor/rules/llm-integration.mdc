@@ -1,0 +1,24 @@
+---
+description: LLM integration and provider guidelines
+globs: *.ts, *.py
+---
+
+# LLM Integration Guidelines
+
+## Model Providers
+- **Primary**: Ollama (local deployment)
+- **Secondary**: Qwen
+- Implement proper fallback mechanisms between providers
+
+## Integration Rules
+- Provider selection must be coupled with model selection
+- Default to using Ollama when available
+- Implement graceful fallback to Qwen when needed
+- Handle provider-specific error cases appropriately
+
+## Implementation Guidelines
+- Use agno framework for model interactions
+- Implement proper error handling and retries
+- Cache results where appropriate
+- Monitor token usage and implement rate limiting
+- Handle context window limitations appropriately 

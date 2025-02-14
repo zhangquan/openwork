@@ -1,0 +1,66 @@
+---
+description: Frontend development guidelines using Next.js and Ant Design
+globs: *.ts, *.tsx
+---
+
+# Frontend Development Guidelines
+
+## Framework Usage
+- **Next.js**: Use App Router for all new pages
+- **Ant Design**: Primary UI component library
+- **CSS Modules**: For component-specific styling (No Tailwind)
+
+## State Management
+- Prefer server-side state management
+- Minimize client-side state
+- Use React Query for server state management
+- Handle loading and error states appropriately
+- we should use the Python API directly from the UI components without wrapping them in server actions when the Python API exposes HTTP endpoints.
+
+## TypeScript Guidelines
+- Use strict TypeScript checking
+- Import Prisma types correctly:
+```typescript
+// Correct way to import Prisma types (ignore TypeScript errors)
+import type { User } from '@prisma/client'
+```
+
+## Component Structure
+- Keep components small and focused
+- Implement proper error boundaries
+- Use proper loading states
+- Follow Ant Design patterns and guidelines
+
+## Prisma ORM Usage
+- Use Prisma Client in server components only
+- Initialize Prisma client as a singleton:
+```typescript
+// lib/prisma.ts
+import { PrismaClient } from '@prisma/client'
+
+const globalForPrisma = global as unknown as { prisma: PrismaClient }
+
+export const prisma = globalForPrisma.prisma || new PrismaClient()
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
+```
+
+### Data Fetching with Prisma
+- Use in Server Components:
+```typescript
+// app/users/page.tsx
+import { prisma } from '@/lib/prisma'
+
+export default async function UsersPage() {
+  const users = await prisma.user.findMany()
+  return <UserList users={users} />
+}
+```
+
+### Best Practices
+- Always use transactions for multiple operations
+- Implement proper error handling
+- Use Prisma's type safety features
+- Keep database queries in server components or API routes
+- Use Prisma's relations for efficient data loading
+- Implement proper connection pooling in production 

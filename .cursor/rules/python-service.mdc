@@ -1,0 +1,53 @@
+---
+description: Python service requirements and implementation guidelines
+globs: *.py
+---
+
+# Python Service Requirements
+
+## Core Requirements
+- **Version Requirement**: Python 3.10+
+- **Async Pattern**: Always use `async`/`await`
+- **Dependencies**: 
+  - Use `requirements.txt` without version pins unless conflicts exist
+  - Key frameworks: agno
+
+## Service Architecture
+- **FastAPI Service**: Exposes AI/RAG capabilities to Next.js frontend
+- **RAG Implementation**: Custom implementation in pyapi project using agno framework
+- **Error Handling**: Implement proper error handling for all RPC calls
+
+## API Integration
+- Provider selection should be coupled with model selection (Ollama/Qwen)
+- Python API calls should be made through FastAPI interface
+- Implement proper error handling for FastAPI calls 
+- we should use the Python API directly from the UI components without wrapping them in server actions when the Python API exposes HTTP endpoints.
+- do not use relate path in import
+
+
+### Import Guidelines
+1. **Absolute Imports**
+   - Always use absolute imports from the root package
+   - Example: `from api.agent_api import AgentAPI` (✅)
+   - Avoid: `from ..api.agent_api import AgentAPI` (❌)
+
+2. **Module Path Structure**
+   - Service imports: `from service.xxx_service import XxxService`
+   - API imports: `from api.xxx_api import XxxAPI`
+   - Database imports: `from db.xxx_db import XxxDB`
+   - Model imports: `from model.xxx_model import XxxModel`
+   - Agent imports: `from agent.xxx_agent import XxxAgent`
+
+3. **Circular Import Prevention**
+   - Service layer should not import from API layer
+   - Database models should be importable independently
+   - Use dependency injection when possible
+
+4. **Type Hints**
+   - Import types from `typing` module
+   - Define shared types in `lib/types.py`
+   - Example: `from lib.types import AgentResponse`
+
+5. **Init Files**
+   - Each package directory should have an `__init__.py`
+

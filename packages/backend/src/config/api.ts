@@ -1,0 +1,1 @@
+export const API_HOST = process.env.NEXT_PUBLIC_PYAPI_HOST || 'http://localhost:8000'; 
