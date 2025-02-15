@@ -13,16 +13,16 @@ globs: *.py
   - Key frameworks: agno
 
 ## Service Architecture
-- **FastAPI Service**: Exposes AI/RAG capabilities to Next.js frontend
+- **RPC Service**: Exposes AI/RAG capabilities to Next.js frontend
 - **RAG Implementation**: Custom implementation in pyapi project using agno framework
 - **Error Handling**: Implement proper error handling for all RPC calls
 
 ## API Integration
 - Provider selection should be coupled with model selection (Ollama/Qwen)
-- Python API calls should be made through FastAPI interface
-- Implement proper error handling for FastAPI calls 
-- we should use the Python API directly from the UI components without wrapping them in server actions when the Python API exposes HTTP endpoints.
+- Python API calls should be made through RPC interface
+- we should use the Python RPC API directly from  server actions w
 - do not use relate path in import
+- use absolute path. and  the root path is packages/pyapi
 
 
 ### Import Guidelines

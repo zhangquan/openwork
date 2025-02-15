@@ -2,13 +2,13 @@
 description: Project structure and core architecture overview
 globs: *.ts, *.py
 ---
-```
+
 # Project Structure and Core Architecture
 
 ## Directory Structure
 ```
 packages/
-├── nextjs/     # NextJS frontend & Node services
+├── backend/     # NextJS frontend & Node services
 │   └── src/
 │       ├── app/        # Next.js app router
 │       ├── lib/        # Shared utilities
@@ -34,9 +34,13 @@ packages/
 - poetry.lock       # Poetry dependency lock file
 - README.md         # Project documentation
 
-# Project Structure and Core Architecture
-
-
+## Core Architecture Components
+- **Frontend**: Next.js + Ant Design 
+- **Backend**: Python API Server
+- **Communication**: Node.js ↔️ Python via FastAPI
+- **Styling**: CSS Modules (No Tailwind)
+- **State**: Server-side first, minimal client state
+- **User Model**: Single-user local application 
 
 ## Run Commands
 ### Start Frontend
@@ -68,22 +72,37 @@ from service.agent_service import AgentService
 from db.models import Document
 ```
 
-## Core Architecture Components
-- **Frontend**: Next.js + Ant Design 
-- **Backend**: Python API Server
-- **Communication**: Node.js ↔️ Python via FastAPI
-- **Styling**: CSS Modules (No Tailwind)
-- **State**: Server-side first, minimal client state
-- **User Model**: Single-user local application 
+### Import Guidelines
+1. **Absolute Imports**
+   - Always use absolute imports from the root package
+   - Example: `from api.agent_api import AgentAPI` (✅)
+   - Avoid: `from ..api.agent_api import AgentAPI` (❌)
 
-## Run Commands
-### Start Frontend
-```bash
-cd packages/backend && npm run dev
-```
+2. **Module Path Structure**
+   - Service imports: `from service.xxx_service import XxxService`
+   - API imports: `from api.xxx_api import XxxAPI`
+   - Database imports: `from db.xxx_db import XxxDB`
+   - Model imports: `from model.xxx_model import XxxModel`
+   - Agent imports: `from agent.xxx_agent import XxxAgent`
 
-### Start Python Backend
-```bash
-cd packages/pyapi && python -m app
-```
-```
+3. **Circular Import Prevention**
+   - Service layer should not import from API layer
+   - Database models should be importable independently
+   - Use dependency injection when possible
+
+4. **Type Hints**
+   - Import types from `typing` module
+   - Define shared types in `lib/types.py`
+   - Example: `from lib.types import AgentResponse`
+
+5. **Init Files**
+   - Each package directory should have an `__init__.py`
+   - Export public interfaces in `__init__.py`
+   - Example:
+     ```python
+     # service/__init__.py
+     from .agent_service import AgentService
+     from .document_service import DocumentService
+     
+     __all__ = ['AgentService', 'DocumentService']
+     ```

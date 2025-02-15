@@ -1,189 +1,130 @@
-"""Document handling service using agno framework.
+from typing import List, Dict, Any, Optional
+from pathlib import Path
 
-Provides high-level document processing capabilities using agno's document and knowledge base features.
-"""
+from agent.agentic_rag import get_agentic_rag_agent
+from db.factory import get_vector_db
+from config.model_config import get_model_and_embedder
 
-from typing import List, Optional, Dict, Any, Union, Tuple
-import uuid
-from datetime import datetime
-
-from agno.document import Document
-from agno.embedder.base import Embedder
-from agno.knowledge.agent import AgentKnowledge
-from agno.knowledge.combined import CombinedKnowledgeBase
-from agno.knowledge.pdf import PDFKnowledgeBase
-from agno.knowledge.text import TextKnowledgeBase
-from agno.knowledge.website import WebsiteKnowledgeBase
-from agno.knowledge.csv import CSVKnowledgeBase
-from agno.knowledge.json import JSONKnowledgeBase
-# from agno.knowledge.arxiv import ArxivKnowledgeBase
-# from agno.knowledge.youtube import YouTubeKnowledgeBase
-
-from service.exceptions import DocumentTypeError, DocumentProcessingError
-from db.factory import get_document_db
 
 class DocumentService:
-    """Service for handling document processing and knowledge base management."""
-    
-    # Knowledge base mapping
-    KNOWLEDGE_BASES = {
-        "pdf": PDFKnowledgeBase,
-        "txt": TextKnowledgeBase,
-        "website": WebsiteKnowledgeBase,
-        "csv": CSVKnowledgeBase,
-        "json": JSONKnowledgeBase,
-        # "arxiv": ArxivKnowledgeBase,
-        # "youtube": YouTubeKnowledgeBase
-    }
-    
-    def __init__(self, embedder: Optional[Embedder] = None):
-        """Initialize document service.
-        
-        Args:
-            embedder: Optional embedder for document vectorization
-        """
-        self.embedder = embedder
-        self.db = get_document_db(embedder)
+    def __init__(self, embedder_id: str = "qwen:multimodal-embedding-v1"):
+        # Use a default model ID since we only need the embedder
+        _, embedder = get_model_and_embedder("qwen:qwen-turbo", embedder_id)
+        self.vector_db = get_vector_db(embedder)
 
-    async def process_documents(
+    async def add_document(
         self,
-        doc_type: str,
-        contents: Union[str, List[str]],
-        metadata: Optional[Dict[str, Any]] = None
-    ) -> Tuple[str, List[Document]]:
-        """Process one or more documents.
+        content: str,
+        metadata: Dict[str, Any],
+        user_id: str
+    ) -> str:
+        """Add a document to the knowledge base.
         
         Args:
-            doc_type: Document type (pdf, txt, website, etc)
-            contents: Document content(s) or URL(s)
-            metadata: Optional metadata to attach
+            content: The document content
+            metadata: Document metadata (title, source, etc.)
+            user_id: The ID of the user who owns the document
             
         Returns:
-            Tuple of (document_id, list of documents)
-            
-        Raises:
-            DocumentProcessingError: If processing fails
+            str: The ID of the added document
         """
-        try:
-            # Create knowledge base
-            kb = await self._create_knowledge_base(doc_type, contents)
-            
-            # Load documents
-            docs = await kb.load(metadata=metadata)
-            if not docs:
-                raise DocumentProcessingError("No documents were processed")
-            
-            # Generate document ID and update documents
-            doc_id = str(uuid.uuid4())
-            for doc in docs:
-                doc.id = doc_id
-                doc.meta_data.update({
-                    "processed_at": datetime.now().isoformat(),
-                    "original_type": doc_type
-                })
-                
-                # Generate embeddings if embedder available
-                if self.embedder:
-                    doc.embedder = self.embedder
-                    doc.embed()
-            
-            # Store in database
-            await self.db.store_documents(doc_id, docs)
-            
-            return doc_id, docs
-        except Exception as e:
-            raise DocumentProcessingError(f"Failed to process documents: {str(e)}")
+        metadata["user_id"] = user_id
+        doc_id = await self.vector_db.add_documents(
+            texts=[content],
+            metadatas=[metadata]
+        )
+        return doc_id[0]
 
-    async def get_document(self, doc_id: str) -> Optional[Document]:
-        """Get document by ID."""
-        try:
-            return await self.db.get_document(doc_id)
-        except Exception as e:
-            raise DocumentProcessingError(f"Failed to get document: {str(e)}")
+    async def get_document(self, doc_id: str, user_id: str) -> Optional[Dict[str, Any]]:
+        """Get a document by ID.
+        
+        Args:
+            doc_id: The document ID
+            user_id: The ID of the user requesting the document
+            
+        Returns:
+            Optional[Dict]: Document data if found and accessible
+        """
+        doc = await self.vector_db.get_document(doc_id)
+        if doc and doc.metadata.get("user_id") == user_id:
+            return {
+                "id": doc.id,
+                "content": doc.content,
+                "metadata": doc.metadata
+            }
+        return None
 
-    async def delete_document(self, doc_id: str) -> bool:
-        """Delete document by ID."""
-        try:
-            return await self.db.delete_document(doc_id)
-        except Exception as e:
-            raise DocumentProcessingError(f"Failed to delete document: {str(e)}")
-
-    async def search_similar(
+    async def search_documents(
         self,
         query: str,
+        user_id: str,
         limit: int = 5
-    ) -> List[Document]:
-        """Search for similar documents."""
-        try:
-            return await self.db.search_similar(query, limit)
-        except Exception as e:
-            raise DocumentProcessingError(f"Failed to search documents: {str(e)}")
-
-    async def create_knowledge_base(
-        self,
-        sources: Dict[str, Union[str, List[str]]],
-        vector_db: Any,
-        metadata: Optional[Dict[str, Any]] = None
-    ) -> AgentKnowledge:
-        """Create a combined knowledge base from multiple sources.
+    ) -> List[Dict[str, Any]]:
+        """Search documents using semantic search.
         
         Args:
-            sources: Dict mapping document types to contents/URLs
-            vector_db: Vector database for storage
-            metadata: Optional metadata to attach
+            query: The search query
+            user_id: The ID of the user
+            limit: Maximum number of results
             
         Returns:
-            Combined knowledge base
-            
-        Example:
-            sources = {
-                "pdf": ["doc1.pdf", "doc2.pdf"],
-                "website": "https://example.com",
-                "txt": "Some text content"
+            List of matching documents
+        """
+        results = await self.vector_db.similarity_search(
+            query=query,
+            filter={"user_id": user_id},
+            k=limit
+        )
+        
+        return [
+            {
+                "id": doc.id,
+                "content": doc.content,
+                "metadata": doc.metadata,
+                "score": score
             }
+            for doc, score in results
+        ]
+
+    async def delete_document(self, doc_id: str, user_id: str) -> bool:
+        """Delete a document from the knowledge base.
+        
+        Args:
+            doc_id: The document ID to delete
+            user_id: The ID of the user requesting deletion
+            
+        Returns:
+            bool: True if deleted successfully
+        """
+        doc = await self.get_document(doc_id, user_id)
+        if doc:
+            return await self.vector_db.delete_documents([doc_id])
+        return False
+
+    async def clear_knowledge_base(self, user_id: str) -> bool:
+        """Clear all documents from a user's knowledge base.
+        
+        Args:
+            user_id: The ID of the user whose documents should be cleared
+            
+        Returns:
+            bool: True if cleared successfully
         """
         try:
-            knowledge_bases = []
-            
-            for doc_type, content in sources.items():
-                kb = await self._create_knowledge_base(doc_type, content, vector_db)
-                knowledge_bases.append(kb)
-            
-            # Combine knowledge bases
-            combined_kb = CombinedKnowledgeBase(
-                knowledge_bases=knowledge_bases,
-                vector_db=vector_db
+            # Get all document IDs for the user
+            results = await self.vector_db.similarity_search(
+                query="",  # Empty query to match all documents
+                filter={"user_id": user_id},
+                k=1000  # Large number to get all documents
             )
             
-            # Load combined knowledge base
-            await combined_kb.load(metadata=metadata)
+            # Extract document IDs
+            doc_ids = [doc.id for doc, _ in results]
             
-            return combined_kb
+            if doc_ids:
+                # Delete all found documents
+                return await self.vector_db.delete_documents(doc_ids)
+            return True  # Return true if no documents found (already clear)
         except Exception as e:
-            raise DocumentProcessingError(f"Failed to create knowledge base: {str(e)}")
-
-    async def _create_knowledge_base(
-        self,
-        doc_type: str,
-        content: Union[str, List[str]],
-        vector_db: Optional[Any] = None
-    ) -> AgentKnowledge:
-        """Create a knowledge base for a specific document type."""
-        kb_class = self.KNOWLEDGE_BASES.get(doc_type.lower())
-        if not kb_class:
-            raise DocumentTypeError(f"Unsupported document type: {doc_type}")
-            
-        if isinstance(content, list):
-            if doc_type in ["pdf", "csv", "json"]:
-                kb = kb_class(files=content, vector_db=vector_db)
-            elif doc_type in ["website", "youtube", "arxiv"]:
-                kb = kb_class(urls=content, vector_db=vector_db)
-            else:
-                kb = kb_class(texts=content, vector_db=vector_db)
-        else:
-            if doc_type in ["website", "youtube", "arxiv"]:
-                kb = kb_class(urls=[content], vector_db=vector_db)
-            else:
-                kb = kb_class(texts=[content], vector_db=vector_db)
-                
-        return kb 
+            print(f"Error clearing knowledge base: {e}")
+            return False

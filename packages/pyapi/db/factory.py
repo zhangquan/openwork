@@ -13,7 +13,7 @@ from agno.vectordb.milvus import Milvus
 from agno.embedder.base import Embedder
 
 from config.config import config
-from .document_db import DocumentDB
+
 
 # Initialize database path
 db_path = Path(config.DATA_DIR) / config.sqlite.database_path
@@ -23,7 +23,7 @@ db_path.parent.mkdir(parents=True, exist_ok=True)
 _memory_db: Optional[SqliteMemoryDb] = None
 _session_db: Optional[SqliteAgentStorage] = None
 _vector_db: Optional[Milvus] = None
-_document_db: Optional[DocumentDB] = None
+
 
 def get_memory_db() -> SqliteMemoryDb:
     """Get the shared memory database instance.
@@ -74,21 +74,3 @@ def get_vector_db(embedder: Embedder) -> Milvus:
         )
     return _vector_db
 
-def get_document_db(embedder: Optional[Embedder] = None) -> DocumentDB:
-    """Get the shared document database instance.
-    Will initialize the database if not already initialized.
-    
-    Args:
-        embedder: Optional embedder instance for vector similarity search
-        
-    Returns:
-        The initialized document database instance
-    """
-    global _document_db, _vector_db
-    if _document_db is None:
-        milvus = get_vector_db(embedder) if embedder else None
-        _document_db = DocumentDB(
-            sqlite_path=str(db_path),
-            milvus=milvus
-        )
-    return _document_db
