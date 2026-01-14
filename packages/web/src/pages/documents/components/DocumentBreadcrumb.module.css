@@ -1,0 +1,39 @@
+.breadcrumbContainer {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb) {
+  margin: 0;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb ol) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb-link) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb-link:hover) {
+  color: #1890ff;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb-separator) {
+  margin: 0 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb-link a) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.breadcrumbContainer :global(.ant-breadcrumb-link a:hover) {
+  color: #1890ff;
+} 

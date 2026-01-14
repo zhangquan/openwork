@@ -1,0 +1,25 @@
+.layout {
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+.header {
+  background-color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.content {
+  padding: 24px;
+  margin: 0;
+}
+
+.backButton {
+  margin-right: 16px;
+} 

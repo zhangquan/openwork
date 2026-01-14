@@ -2,12 +2,14 @@
 
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { loadSettings } from './settings';
 import { getDefaultProviderAndModel } from './provider';
-import { createSuccessResponse, createErrorResponse, ActionResponse } from '@/lib/error-handler';
+import { createSuccessResponse, createErrorResponse, ActionResponse } from '@/lib/response-handler';
+import { DEFAULT_CONVERSATION_TITLE } from '@/lib/constants';
+import { ID } from '@/types/common';
+import { ChatConfig } from '@/types/conversation';
 
 export interface Conversation {
-  id: number;
+  id: string;
   name: string;
   createdAt: string;
   updatedAt: string;
@@ -34,25 +36,38 @@ export async function getConversations(): Promise<ActionResponse<Conversation[]>
   }
 }
 
-export async function createConversation() {
+export async function createConversation(modelId?: string) {
   try {
-    const defaultResponse = await getDefaultProviderAndModel();
-    if (!defaultResponse.success) {
-      throw new Error(defaultResponse.error || 'Failed to get default provider and model');
+
+    if (!modelId) {
+      const defaultResponse = await getDefaultProviderAndModel();
+      if (!defaultResponse.success) {
+        throw new Error(defaultResponse.error || 'Failed to get default provider and model');
+      }
+
+      const { provider, model } = defaultResponse.data;
+      modelId = `${provider.provider}:${model.name}`;
     }
 
-    const { provider, model } = defaultResponse.data;
+    const chatConfig: ChatConfig = {
+      modelConfig: {
+        modelId: modelId,
+        num_ctx: 4096,
+        temperature: 0.7,
+        top_p: 1.0,
+        presence_penalty: 0.0,
+        frequency_penalty: 0.0
+      }
+    };
 
     const conversation = await prisma.conversation.create({
       data: {
-        settings: {
-          create: {
-            modelId: model.id,
-          }
-        }
+        name: DEFAULT_CONVERSATION_TITLE,
+        chatConfig: chatConfig as any
       }
     });
 
+    revalidatePath('/chat');
     return createSuccessResponse(conversation);
   } catch (error) {
     console.error('Failed to create conversation:', error);
@@ -60,13 +75,14 @@ export async function createConversation() {
   }
 }
 
-export async function updateConversation(id: number, name: string) {
+export async function updateConversation(id: string, name: string) {
   try {
     const conversation = await prisma.conversation.update({
       where: { id },
       data: { name },
     });
-    revalidatePath('/chat');
+
+    revalidatePath('/chat', 'layout');
     return createSuccessResponse({
       ...conversation,
       createdAt: conversation.createdAt.toISOString(),
@@ -77,7 +93,7 @@ export async function updateConversation(id: number, name: string) {
   }
 }
 
-export async function deleteConversation(id: number) {
+export async function deleteConversation(id: string) {
   try {
     await prisma.message.deleteMany({
       where: { conversationId: id },
@@ -86,8 +102,8 @@ export async function deleteConversation(id: number) {
     await prisma.conversation.delete({
       where: { id },
     });
-    
-    revalidatePath('/chat');
+
+    revalidatePath('/chat', 'layout');
     return createSuccessResponse(true);
   } catch (error) {
     return createErrorResponse('删除会话失败');
@@ -121,20 +137,28 @@ export async function findOrCreateEmptyConversation() {
       throw new Error(defaultResponse.error || 'Failed to get default provider and model');
     }
 
-    const { model } = defaultResponse.data;
+    const { provider, model } = defaultResponse.data;
+    const modelId = `${provider.provider}:${model.name}`;
+
+    const chatConfig: ChatConfig = {
+      modelConfig: {
+        modelId: modelId,
+        num_ctx: 4096,
+        temperature: 0.7,
+        top_p: 1.0,
+        presence_penalty: 0.0,
+        frequency_penalty: 0.0
+      }
+    };
 
     const newConversation = await prisma.conversation.create({
-      data: { 
+      data: {
         name: 'New Chat',
-        settings: {
-          create: {
-            modelId: model.id
-          }
-        }
+        chatConfig: chatConfig as any
       }
     });
 
-    revalidatePath('/chat');
+    revalidatePath('/chat', 'layout');
     return createSuccessResponse({
       ...newConversation,
       createdAt: newConversation.createdAt.toISOString(),
@@ -145,23 +169,31 @@ export async function findOrCreateEmptyConversation() {
   }
 }
 
-export async function createConversationWithMessage(content: string, modelId?: number) {
-  if (!modelId) {
+export async function createConversationWithMessage(content: string, provideModelId?: string) {
+  if (!provideModelId) {
     const defaultResponse = await getDefaultProviderAndModel();
     if (!defaultResponse.success) {
       return createErrorResponse(defaultResponse.error || 'Failed to get default provider and model');
     }
-    modelId = defaultResponse.data.model.id;
+    const { provider, model } = defaultResponse.data;
+    provideModelId = `${provider.provider}:${model.name}`;
   }
   try {
+    const chatConfig: ChatConfig = {
+      modelConfig: {
+        modelId: provideModelId,
+        num_ctx: 4096,
+        temperature: 0.7,
+        top_p: 1.0,
+        presence_penalty: 0.0,
+        frequency_penalty: 0.0
+      }
+    };
+
     const conversation = await prisma.conversation.create({
       data: {
         name: content.slice(0, 50),
-        settings: {
-          create: {
-            modelId
-          }
-        },
+        chatConfig: chatConfig as any,
         messages: {
           create: {
             role: 'user',
@@ -170,12 +202,11 @@ export async function createConversationWithMessage(content: string, modelId?: n
         }
       },
       include: {
-        settings: true,
         messages: true
       }
     });
 
-    revalidatePath('/chat');
+    revalidatePath('/chat', 'layout');
     return createSuccessResponse({
       ...conversation,
       createdAt: conversation.createdAt.toISOString(),
@@ -187,13 +218,12 @@ export async function createConversationWithMessage(content: string, modelId?: n
   }
 }
 
-export async function getConversation(id: number) {
+export async function getConversation(id: string) {
   try {
     const conversation = await prisma.conversation.findUnique({
       where: { id },
       include: {
-        messages: true,
-        settings: true
+        messages: true
       }
     });
 
@@ -208,97 +238,91 @@ export async function getConversation(id: number) {
   }
 }
 
-export async function getConversationModalConfig(id: number) {
+export async function setModelForConversation(
+  conversationId: string,
+  provideModelId: string
+) {
   try {
     const conversation = await prisma.conversation.findUnique({
-      where: { id },
-      include: {
-        settings: true
-      }
+      where: { id: conversationId }
     });
 
     if (!conversation) {
       return createErrorResponse('Conversation not found');
     }
-    
 
-    return createSuccessResponse(conversation.settings);
-  } catch (error) {
-    console.error('Failed to get conversation modal config:', error);
-    return createErrorResponse(error instanceof Error ? error : 'Failed to get conversation modal config');
-  }
-}
+    // Create a default chatConfig or use existing one
+    const existingConfig = conversation.chatConfig as unknown as ChatConfig | null;
+    const chatConfig: ChatConfig = {
+      ...(existingConfig || {}),
+      modelConfig: {
+        ...(existingConfig?.modelConfig || {}),
+        modelId: provideModelId,
+        num_ctx: 4096,
+        temperature: 0.7,
+        top_p: 1.0,
+        presence_penalty: 0.0,
+        frequency_penalty: 0.0
+      }
+    };
 
-export async function setModelForConversation(
-  conversationId: number, 
-  modelId: number
-) {
-  try {
-    await prisma.conversationSettings.upsert({
-      where: { conversationId },
-      create: { 
-        conversationId,
-        modelId
-      },
-      update: { 
-        modelId
+    await prisma.conversation.update({
+      where: { id: conversationId },
+      data: {
+        chatConfig: chatConfig as any
       }
     });
-    
-    revalidatePath(`/chat/${conversationId}`);
+
+    revalidatePath('/chat', 'layout');
     return createSuccessResponse(true);
   } catch (error) {
-    console.error('Error setting model:', error);
-    return createErrorResponse('Failed to set model for conversation');
+    console.error('Failed to set model for conversation:', error);
+    return createErrorResponse(error instanceof Error ? error : 'Failed to set model for conversation');
   }
 }
 
-export async function getConversationSettings(conversationId: number) {
+export async function saveChatConfig(
+  conversationId: string,
+  config: ChatConfig
+) {
+  console.log(config);
   try {
-    const settings = await prisma.conversationSettings.findUnique({
-      where: { conversationId }
+    const conversation = await prisma.conversation.findUnique({
+      where: { id: conversationId }
     });
-    
-    if (!settings) {
-      // Get default provider and model if no settings found
-      const defaultResponse = await getDefaultProviderAndModel();
-      if (!defaultResponse.success) {
-        throw new Error(defaultResponse.error || 'Failed to get default provider and model');
-      }
 
-      return createSuccessResponse({
-        model: defaultResponse.data.model,
-        provider: defaultResponse.data.provider
-      });
+    if (!conversation) {
+      return createErrorResponse('Conversation not found');
     }
 
-    // Get model and provider information
-    const model = await prisma.providerModel.findUnique({
-      where: { id: settings.modelId },
-      include: {
-        providerSetting: true
+    // Merge with existing config if any
+    const existingConfig = conversation.chatConfig as unknown as ChatConfig | null;
+    const mergedConfig: ChatConfig = {
+      ...(existingConfig || {}),
+      ...config,
+      modelConfig: {
+        ...(existingConfig?.modelConfig || {}),
+        ...(config.modelConfig || {}),
+        modelId: config.modelConfig?.modelId || existingConfig?.modelConfig?.modelId || '',
+        num_ctx: config.modelConfig?.num_ctx || existingConfig?.modelConfig?.num_ctx || 4096
+      },
+      tools: {
+        ...(existingConfig?.tools || {}),
+        ...(config.tools || {})
+      }
+    };
+
+    await prisma.conversation.update({
+      where: { id: conversationId },
+      data: {
+        chatConfig: mergedConfig as any
       }
     });
 
-    if (!model) {
-      // If model not found, return default settings
-      const defaultResponse = await getDefaultProviderAndModel();
-      if (!defaultResponse.success) {
-        throw new Error(defaultResponse.error || 'Failed to get default provider and model');
-      }
-
-      return createSuccessResponse({
-        model: defaultResponse.data.model,
-        provider: defaultResponse.data.provider
-      });
-    }
-
-    return createSuccessResponse({
-      model: model,
-      provider: model.providerSetting
-    });
+    revalidatePath('/chat', 'layout');
+    return createSuccessResponse(true);
   } catch (error) {
-    console.error('Failed to get conversation settings:', error);
-    return createErrorResponse('Failed to get conversation settings');
+    console.error('Failed to save chat config:', error);
+    return createErrorResponse(error instanceof Error ? error : 'Failed to save chat config');
   }
 }

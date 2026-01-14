@@ -19,11 +19,13 @@ async function initializeProviders() {
             update: {
                 apiEndpoint: providerConfig.baseUrl || null,
                 isEnabled: providerConfig.isEnabled,
+                isLocal: providerConfig.isLocal,
             },
             create: {
                 provider,
                 apiEndpoint: providerConfig.baseUrl || null,
                 isEnabled: providerConfig.isEnabled,
+                isLocal: providerConfig.isLocal,
             },
         });
 
@@ -43,18 +45,26 @@ async function initializeModels(providers: Array<{
         // Create or update models for each provider
         for (const model of providerConfig.models) {
             const pricing = model.pricing ? JSON.stringify(model.pricing) : null;
+            
+            // Create modelArgs object with common LLM configuration parameters
+            const modelArgs = {
+                contextLength: model.dimensions,
+                multimodal: model.multimodal || false,
+                functionCalling: model.functionCalling || false,
+                responseStructure: model.responseStructure || false,
+                reasoning: model.reasoning || false,
+                maxInputLength: model.maxInputLength,
+            };
+            
             await prisma.providerModel.upsert({
                 where: {
-                    providerId_name: {
-                        providerId: providerSetting.id,
-                        name: model.name,
-                    },
+                    name: model.name,
                 },
                 update: {
                     displayName: model.label || model.name,
                     description: `${model.label || model.name} - ${model.dimensions ? `Context: ${model.dimensions} tokens` : ''}`,
                     type: model.type === 'llm' ? 'llm' : 'embedding',
-                    contextLength: model.dimensions,
+                    modelArgs: modelArgs as any,
                     pricing: pricing as any,
                     isDefault: model.isDefault,
 
@@ -64,7 +74,7 @@ async function initializeModels(providers: Array<{
                     displayName: model.label || model.name,
                     description: `${model.label || model.name} - ${model.dimensions ? `Context: ${model.dimensions} tokens` : ''}`,
                     type: model.type === 'llm' ? 'llm' : 'embedding',
-                    contextLength: model.dimensions,
+                    modelArgs: modelArgs as any,
                     pricing: pricing as any,
                     providerId: providerSetting.id,
                     isDefault: model.isDefault,

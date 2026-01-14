@@ -1,0 +1,52 @@
+{
+  "name": "kg-desktop",
+  "version": "1.0.0",
+  "description": "Desktop application for KG using Electron",
+  "main": "dist/main.js",
+  "scripts": {
+    "start": "electron .",
+    "setup": "node scripts/setup-dev.js",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:electron\"",
+    "dev:electron": "tsc && node scripts/copy-backend-env.js && electron .",
+    "dev:backend": "cd ../backend && npm run dev",
+    "build": "tsc && node scripts/copy-backend-env.js && electron-builder",
+    "build:win": "tsc && node scripts/copy-backend-env.js && electron-builder --win",
+    "build:mac": "tsc && node scripts/copy-backend-env.js && electron-builder --mac",
+    "build:linux": "tsc && node scripts/copy-backend-env.js && electron-builder --linux",
+    "package": "node scripts/package-app.js",
+    "package:win": "node scripts/package-app.js win",
+    "package:mac": "node scripts/package-app.js mac",
+    "package:linux": "node scripts/package-app.js linux"
+  },
+  "build": {
+    "appId": "com.kg.desktop",
+    "productName": "KG Desktop",
+    "files": [
+      "dist/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+  
+
+  },
+  "dependencies": {
+  
+
+  }
+} 

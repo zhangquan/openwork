@@ -1,5 +1,5 @@
 import { Message } from './llm';
-
+import { ProviderSetting, ProviderModel } from '@prisma/client';
 export interface ProviderConfig {
   model: string;
   temperature?: number;
@@ -36,3 +36,6 @@ export interface Provider {
    */
   listModels(): Promise<Array<{name: string}>>;
 } 
+
+
+export type ProviderWithModels = ProviderSetting & { models: ProviderModel[] };

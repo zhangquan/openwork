@@ -1,0 +1,540 @@
+.inputContainer {
+    background-color: #fff;
+    padding: 12px 20px 16px;
+}
+  
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+}
+  
+.toolbarLeft {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Provider Model Select styles */
+.toolbarLeft > div {
+    width: 100%;
+}
+
+.modelSelectContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.modelSelectLabel {
+    font-size: 14px;
+    color: #262626;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Make the model select responsive */
+@media (max-width: 768px) {
+    .modelSelectContainer {
+        max-width: 100%;
+    }
+    
+    .modelSelectLabel {
+        display: none;
+    }
+}
+  
+.inputWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 8px;
+    border: 1px solid #d9d9d9;
+}
+
+.inputToolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 8px;
+    border-bottom: 1px solid #f0f0f0;
+}
+  
+.inputWrapper:focus-within {
+    border-color: #1677ff;
+    box-shadow: 0 0 0 2px rgba(22, 119, 255, 0.1);
+}
+
+.inputContent {
+    display: flex;
+    gap: 12px;
+  
+    width: 100%;
+    flex-direction: column;
+}
+.inputContentBottom {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.rightButtons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-left: auto;
+    align-self: flex-end;
+    padding-bottom: 4px;
+}
+  
+.toolButton {
+    color: #8c8c8c;
+    width: 24px !important;
+    min-width: 24px;
+    height: 24px !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none !important;
+    background: none !important;
+    font-size: 14px;
+}
+  
+.toolButton:hover {
+    color: #1677ff;
+    background: none !important;
+}
+  
+.toolButton[ant-click-animating-without-extra-node="true"]::after {
+    display: none;
+}
+  
+.toolButton:global(.ant-btn-primary) {
+    color: #1677ff;
+    background: none !important;
+}
+
+.divider {
+    width: 1px;
+    height: 16px;
+    background-color: #f0f0f0;
+    margin: 0 4px;
+}
+  
+.textarea {
+    flex: 1;
+    border: none !important;
+    padding: 8px 12px !important;
+    resize: none !important;
+    box-shadow: none !important;
+    font-size: 14px;
+    line-height: 1.5715;
+    min-height: 100px;
+    width: 100%;
+}
+  
+.textarea:focus {
+    box-shadow: none !important;
+}
+  
+.sendButton {
+    height: 32px;
+    border-radius: 6px;
+    padding: 4px 15px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.modelSwitch {
+    min-width: 48px !important;
+    height: 24px !important;
+}
+
+.modelSwitch :global(.ant-switch-handle) {
+    top: 2px;
+    width: 20px;
+    height: 20px;
+}
+
+.modelSwitch :global(.anticon) {
+    font-size: 12px;
+}
+
+/* Mode Dropdown Button */
+.modeDropdownButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  height: 32px;
+  border: 1px solid #d9d9d9;
+  background-color: #fff;
+}
+
+.modeDropdownButton:hover {
+  color: #1677ff;
+  border-color: #1677ff;
+}
+
+/* Agent Type Radio Group */
+.agentTypeRadio {
+  margin-bottom: 8px;
+}
+
+.agentTypeRadio :global(.ant-radio-button-wrapper) {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 32px;
+  font-size: 14px;
+}
+
+.agentTypeRadio :global(.ant-radio-button-wrapper .anticon) {
+  margin-right: 4px;
+  font-size: 14px;
+}
+
+/* Add styles for dropdown menu items */
+.toolDropdownMenu {
+  min-width: 180px;
+  padding: 8px 0;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+.toolDropdownItem {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 4px;
+  margin: 0 4px;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.toolDropdownItem:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.toolDropdownItemIcon {
+  margin-right: 8px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8c8c8c;
+}
+
+.toolDropdownItemSelected {
+  background-color: #e6f7ff;
+  color: #1677ff;
+}
+
+.toolDropdownItemSelected .toolDropdownItemIcon {
+  color: #1677ff;
+}
+
+.toolDropdownItemSelected:hover {
+  background-color: #e6f7ff;
+}
+
+/* Style for the dropdown button with icon and indicator */
+.toolButtonWithDropdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dropdownIndicator {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 9px !important;
+  margin-left: 2px;
+}
+
+.toolButtonWithDropdown .anticon-down {
+  margin-left: 2px;
+  font-size: 9px;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+/* Tools Panel Styles */
+.toolsPanel {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 360px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px -4px rgba(0, 0, 0, 0.12), 0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 9px 28px 8px rgba(0, 0, 0, 0.05);
+  z-index: 1000;
+  padding: 12px;
+  border: 1px solid #f0f0f0;
+  margin-bottom: 8px;
+  max-height: calc(80vh - 100px);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Add arrow pointing down to the button */
+.toolsPanel::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  width: 14px;
+  height: 14px;
+  background-color: #fff;
+  border-right: 1px solid #f0f0f0;
+  border-bottom: 1px solid #f0f0f0;
+  transform: rotate(45deg);
+}
+
+.toolsPanelTitle {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  color: #262626;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.toolsGridContainer {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+}
+
+.toolsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 4px;
+  padding-bottom: 10px;
+}
+
+.toolsGridFade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 6px; /* Account for scrollbar width */
+  height: 30px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* Show fade only when content is scrollable */
+.toolsGrid:not(:hover)::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.toolsGrid:hover::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+}
+
+/* Only show the fade when content is scrollable */
+.toolsGridContainer:hover .toolsGridFade {
+  opacity: 1;
+}
+
+/* Custom scrollbar for the tools grid */
+.toolsGrid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.toolsGrid::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.toolsGrid::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.toolsGrid::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* For Firefox */
+.toolsGrid {
+  scrollbar-width: thin;
+  scrollbar-color: #c1c1c1 #f1f1f1;
+}
+
+.toolItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: 1px solid transparent;
+  height: auto;
+  width: 100%;
+  position: relative;
+}
+
+.toolItem:hover {
+  background-color: #f5f5f5;
+}
+
+.toolItemActive {
+  background-color: #e6f7ff;
+  border-color: #91caff;
+}
+
+.toolItemActive::after {
+  content: '';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: #1677ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+}
+
+.toolItemActive::before {
+  content: '✓';
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  z-index: 1;
+}
+
+.toolItemIcon {
+  font-size: 24px;
+  color: #8c8c8c;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.toolItemActive .toolItemIcon {
+  color: #1677ff;
+}
+
+.toolItemContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  padding-right: 24px;
+}
+
+.toolItemTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #262626;
+  margin-bottom: 2px;
+}
+
+.toolItemActive .toolItemTitle {
+  color: #1677ff;
+}
+
+.toolItemDescription {
+  font-size: 12px;
+  color: #8c8c8c;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.toolItemActive .toolItemDescription {
+  color: #4096ff;
+}
+
+.toolsButton {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  height: 32px;
+  border: 1px solid #d9d9d9;
+  background-color: #fff;
+}
+
+.toolsButton:hover {
+  color: #1677ff;
+  border-color: #1677ff;
+}
+
+.toolsButtonActive {
+  color: #1677ff;
+  border-color: #1677ff;
+  background-color: #e6f7ff;
+}
+
+.toolsButtonBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 8px;
+  background-color: #1677ff;
+  color: #fff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Make the tools panel responsive */
+@media (max-width: 768px) {
+  .toolsPanel {
+    width: 320px;
+  }
+  
+  .toolsGrid {
+    max-height: 300px;
+  }
+}

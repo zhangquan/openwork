@@ -70,3 +70,7 @@ yarn-error.log*
 .DS_Store
 *.pem
 .vercel 
+
+backend_backup/
+storage
+inputs/

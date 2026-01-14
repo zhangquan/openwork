@@ -1,0 +1,145 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageContent {
+  flex: 1;
+  padding: 0 24px;
+}
+
+.contentCard {
+  margin-top: 24px;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 24px 24px;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+:global(.ant-breadcrumb) {
+  margin: 0;
+}
+
+:global(.ant-card-body) {
+  padding: 0 !important;
+}
+
+.pageHeader {
+  margin-bottom: 24px;
+}
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.title {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.breadcrumb {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.breadcrumb :global(a) {
+  color: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.breadcrumb :global(a:hover) {
+  color: #1890ff;
+}
+
+.content {
+  padding: 0 24px 24px;
+}
+
+.list {
+  margin-top: 16px;
+}
+
+.listItem {
+  padding: 16px;
+  transition: all 0.3s;
+}
+
+.listItem:hover {
+  background-color: #fafafa;
+}
+
+.itemTitle {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.documentLink {
+  color: rgba(0, 0, 0, 0.88);
+  text-decoration: none;
+}
+
+.documentLink:hover {
+  color: #1890ff;
+}
+
+.itemDescription {
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.updateTime {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.tag {
+  margin: 0 4px;
+}
+
+.fileIcon {
+  font-size: 24px;
+  color: #1890ff;
+}
+
+.folderIcon {
+  font-size: 24px;
+  color: #faad14;
+}
+
+.actions {
+  margin-left: 16px;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination {
+  margin-top: 24px;
+  text-align: right;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+} 

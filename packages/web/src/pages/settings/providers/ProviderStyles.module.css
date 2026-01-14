@@ -1,0 +1,161 @@
+/* Provider Card Styles */
+.providerCard {
+  height: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-bg-elevated);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 220px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.providerCard:hover {
+  border-color: var(--ant-primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.selectedCard {
+  border-color: var(--ant-primary-color);
+  background-color: var(--ant-primary-1);
+}
+
+.providerCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.providerHeader {
+  display: flex;
+  flex-direction: column;
+}
+
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ant-primary-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.providerCard:hover .iconWrapper {
+  transform: scale(1.05);
+  background: var(--ant-primary-2);
+}
+
+.providerActions {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.providerButton {
+  flex: 0 0 auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.providerButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.providerButton:active {
+  transform: translateY(0);
+}
+
+.deleteButtonWrapper {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 1;
+}
+
+.providerCard:hover .deleteButtonWrapper {
+  opacity: 1;
+}
+
+.disableButton {
+  opacity: 0.6 !important;
+}
+
+.disableButton:hover {
+  opacity: 1 !important;
+  background: rgba(255, 77, 79, 0.1) !important;
+}
+
+/* Add Provider Card */
+.addProviderCard {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ant-color-border);
+}
+
+.addProviderContent {
+  text-align: center;
+  color: var(--ant-color-text-secondary);
+}
+
+.addIcon {
+  font-size: 24px;
+  margin-bottom: 8px;
+  color: var(--ant-color-text-secondary);
+}
+
+/* Models Modal Styles */
+.modelsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.modelCard {
+  height: 100%;
+  transition: all 0.3s;
+  border-radius: 8px;
+}
+
+.modelCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.modelCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+}
+
+.modelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.noModels {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 100%;
+  border-radius: 8px;
+  background: var(--ant-bg-elevated);
+  border: 1px dashed var(--ant-color-border);
+} 

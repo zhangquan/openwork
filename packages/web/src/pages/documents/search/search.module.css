@@ -1,0 +1,185 @@
+.headerContent {
+  padding: 24px 0;
+  background: linear-gradient(to right, #f0f2f5, #ffffff);
+  border-bottom: 1px solid #f0f0f0;
+  animation: slideDown 0.3s ease-out;
+  height: 300px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.fadeInUp {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+.searchContainer {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.searchTitle {
+  margin-bottom: 24px !important;
+  color: #1a1a1a;
+}
+
+.searchInput {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.searchInput input {
+  height: 48px;
+  font-size: 16px;
+  border-radius: 24px;
+  padding-left: 24px;
+}
+
+.searchInput button {
+  height: 48px !important;
+  border-radius: 0 24px 24px 0 !important;
+  width: 100px !important;
+}
+
+.backButton {
+  padding: 0 24px;
+  font-size: 16px;
+}
+
+.searchContent {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.resultCard {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 
+              0 2px 4px rgba(0, 0, 0, 0.03), 
+              0 4px 8px rgba(0, 0, 0, 0.03);
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 0;
+  gap: 16px;
+}
+
+.loadingText {
+  color: #8c8c8c;
+  font-size: 14px;
+}
+
+.searchResultHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+.resultCount {
+  color: #8c8c8c;
+}
+
+.resultList {
+  margin-top: 16px;
+}
+
+.resultItem {
+  padding: 16px !important;
+  margin: 8px 0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  background: #ffffff;
+  animation: fadeInUp 0.3s ease-out;
+  animation-fill-mode: both;
+}
+
+.resultItem:hover {
+  background: #f9f9f9;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.resultTitle {
+  font-size: 18px;
+  color: #1890ff;
+  text-decoration: none;
+}
+
+.resultTitle:hover {
+  color: #40a9ff;
+}
+
+.contentPreview {
+  color: #595959;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.metaInfo {
+  font-size: 13px;
+}
+
+.tagContainer {
+  margin-top: 8px;
+}
+
+.tag {
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.fileIcon {
+  font-size: 24px;
+  color: #1890ff;
+}
+
+.emptyContainer {
+  padding: 48px 0;
+  text-align: center;
+}
+
+.emptyText {
+  font-size: 16px;
+  color: #8c8c8c;
+} 

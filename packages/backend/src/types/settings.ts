@@ -1,3 +1,6 @@
+import { BaseModel, ID } from './common';
+import { User } from './user';
+
 export interface User {
   id: number;
   username: string;
@@ -9,22 +12,19 @@ export interface User {
   updatedAt: Date;
 }
 
-export interface Settings {
-  id: number;
+export interface Settings extends BaseModel {
   initialized: boolean;
-  userId?: number;
+  userId?: ID;
   user?: User;
   vectorDb: string;
-  embeddingModelId?: number;
-  embeddingProviderId?: number;
+  embeddingModelId?: string;
+  llmModelId?: string;
   chunkSize: number;
   overlap: number;
   radius: number;
   ragType: string;
-  speechModel: string;
-  transcriptionModel: string;
-  createdAt: Date;
-  updatedAt: Date;
+  speechModelId?: string;
+  transcriptionModelId?: string;
 }
 
 export interface InitializationData {
@@ -44,10 +44,7 @@ export interface ProviderStepData {
 }
 
 export interface RagStepData {
-  embeddingProvider: string;
-  embeddingModel: string;
-  embeddingProviderId: number;
-  embeddingModelId: number;
+  embeddingModelId: string;
   chunkSize: number;
   overlap: number;
   radius: number;
@@ -55,4 +52,35 @@ export interface RagStepData {
 
 export interface PreferencesStepData {
   theme: 'light' | 'dark';
+}
+
+export interface ProviderSetting extends BaseModel {
+  provider: string;
+  isDefault: boolean;
+  apiEndpoint?: string;
+  apiKey?: string;
+  isEnabled: boolean;
+  isLocal: boolean;
+  isInstalled?: boolean;
+  models?: ProviderModel[];
+}
+
+export interface ProviderModel extends BaseModel {
+  name: string;
+  displayName?: string;
+  description?: string;
+  type: 'llm' | 'embedding';
+  modelArgs?: {
+    contextLength?: number;
+    multimodal?: boolean;
+    functionCalling?: boolean;
+    responseStructure?: boolean;
+    reasoning?: boolean;
+    maxInputLength?: number;
+  };
+  pricing?: Record<string, any>;
+  isInstalled?: boolean;
+  isDefault?: boolean;
+  providerId: ID;
+  providerSetting?: ProviderSetting;
 } 

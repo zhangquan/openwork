@@ -1,6 +1,6 @@
 'use server'
 
-import { AppError, ErrorCodes, createSuccessResponse, createErrorResponse, ActionResponse } from '@/lib/error-handler'
+import { AppError, ErrorCodes, createSuccessResponse, createErrorResponse, ActionResponse } from '@/lib/response-handler'
 import { lightragClient } from '@/lib/rpc-client'
 import { getDocument } from './documents'
 

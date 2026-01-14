@@ -1,6 +1,7 @@
 ---
 description: Database usage guidelines and requirements
 globs: *.ts, *.py
+alwaysApply: false
 ---
 
 # Database Guidelines

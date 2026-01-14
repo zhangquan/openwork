@@ -1,0 +1,22 @@
+.stepContent {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 8px;
+  background-color: var(--bg-container-color);
+  box-shadow: var(--box-shadow);
+}
+
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.continueButton {
+  margin-left: auto;
+}
+
+.formTitle {
+  margin-bottom: 24px;
+} 

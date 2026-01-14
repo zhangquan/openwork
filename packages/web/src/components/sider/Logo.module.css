@@ -1,0 +1,122 @@
+.logoContainer {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 10px;
+  gap: 0.5rem;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.logoContainer:hover {
+  opacity: 0.9;
+}
+
+.logoIcon {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #404CFF 0%, #AE44E7 100%);
+  border-radius: 8px;
+  padding: 0.25rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(64, 76, 255, 0.2);
+}
+
+.logoIcon::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: rotate 8s linear infinite;
+}
+
+.logoSvg {
+  width: 100%;
+  height: 100%;
+  color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.eyes {
+  animation: blink 4s infinite;
+}
+
+.circuits {
+  opacity: 0.8;
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: draw 3s ease-in-out infinite;
+}
+
+.energyRing1 {
+  opacity: 0.6;
+  animation: rotate 8s linear infinite;
+}
+
+.energyRing2 {
+  opacity: 0.4;
+  animation: rotate 12s linear reverse infinite;
+}
+
+.logoText {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #404CFF 0%, #AE44E7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  animation: fadeIn 0.5s ease-out;
+  text-shadow: 0 2px 4px rgba(64, 76, 255, 0.1);
+}
+
+@keyframes blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes draw {
+  0% {
+    stroke-dashoffset: 30;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 30;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+} 

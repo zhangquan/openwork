@@ -1,0 +1,157 @@
+.pageContent {
+  flex: 1;
+  padding: 24px;
+}
+
+.contentCard {
+  margin-top: 16px;
+}
+
+.contentCard :global(.ant-card-body) {
+  padding: 0 !important;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.searchHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.searchHeader h4 {
+  margin: 0;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.headerLeft :global(.ant-breadcrumb) {
+  margin: 0;
+}
+
+.headerLeft :global(.ant-breadcrumb ol) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.headerLeft :global(.ant-breadcrumb-link) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+}
+
+.headerLeft :global(.ant-breadcrumb-link:hover) {
+  color: #1890ff;
+}
+
+.headerLeft :global(.ant-breadcrumb-separator) {
+  margin: 0 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.headerLeft :global(.ant-breadcrumb-link a) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.headerLeft :global(.ant-breadcrumb-link a:hover) {
+  color: #1890ff;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap:80px;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 250px;
+  margin: 0;
+}
+
+/* Reset any margins that might be causing misalignment */
+.searchInput :global(.ant-input-group),
+.searchInput :global(.ant-input-group-wrapper) {
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Ensure buttons have consistent height and alignment */
+.headerRight :global(.ant-btn) {
+  display: flex;
+  align-items: center;
+}
+
+.folderHeader {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.folderTitle {
+  display: flex;
+  align-items: center;
+}
+
+.folderTitleSection {
+  margin: 24px 0;
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.titleWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.editTitleButton {
+  font-size: 16px;
+  padding: 4px;
+  height: auto;
+}
+
+.titleEditWrapper {
+  width: 100%;
+}
+
+.titleInput {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.folderMeta {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.metaDivider {
+  margin: 0 8px;
+} 

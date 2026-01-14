@@ -2,15 +2,23 @@ export type MessageRole = 'user' | 'assistant' | 'system';
 
 export interface Message {
     role: MessageRole;
-    content: string;
-    conversationId: number;
+    content?: any;
+    contentType?: string;
+    event?: string;
+    messages?: Message[];
+    metrics?: Record<string, any>;
+    model?: string;
+    runId?: string;
+    agentId?: string;
+    sessionId?: string;
+    workflowId?: string;
+    tools?: Record<string, any>[];
+    createdAt: number;
     id?: number;
 }
 
 export interface DBMessage extends Message {
     id: number;
-    createdAt: Date;
-    updatedAt: Date;
 }
 
 export interface ChatMessage {
@@ -38,33 +46,19 @@ export interface ChatProvider {
     isAvailable(): Promise<boolean>;
 }
 
-export interface ConversationSettings {
-    id: number;
-    createdAt: Date;
-    updatedAt: Date;
-    conversationId: number;
-    modelId: number;
-    temperature: number;
-    maxTokens: number | null;
-    topP: number;
-    topK: number | null;
-    presencePenalty: number;
-    frequencyPenalty: number;
-    systemPrompt: string | null;
-    stop: string | null;
-    modelName?: string;
-    provider?: string;
-}
-
 export interface GlobalSettings {
-    id: number;
+    id: string;
     createdAt: Date;
     updatedAt: Date;
     initialized: boolean;
-    userId: number | null;
+    userId: string | null;
     vectorDb: string;
-    embeddingModelId: number | null;
-    embeddingProviderId: number | null;
-    embeddingModel?: string;
-    transcriptionModel: string;
+    embeddingModelId: string | null;
+    llmModelId: string | null;
+    chunkSize: number;
+    overlap: number;
+    radius: number;
+    ragType: string;
+    speechModelId: string | null;
+    transcriptionModelId: string | null;
 } 

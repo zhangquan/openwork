@@ -1,21 +1,12 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import type { User } from '@prisma/client'
-import { createErrorResponse, createSuccessResponse } from '@/lib/error-handler'
+import type { User, Settings } from '@prisma/client'
+import { createErrorResponse, createSuccessResponse } from '@/lib/response-handler'
+
 
 export type UserWithSettings = User & {
-  settings: {
-    id: number
-    initialized: boolean
-    vectorDb: string
-    chunkSize: number
-    overlap: number
-    radius: number
-    ragType: string
-    speechModel: string
-    transcriptionModel: string
-  }
+  settings: Settings
 }
 
 /**
@@ -27,6 +18,9 @@ export async function getCurrentUser() {
       settings: true
     }
   })
+  if (!user) {
+    return createErrorResponse('User not found');
+  } 
 
   return createSuccessResponse(user)
 }

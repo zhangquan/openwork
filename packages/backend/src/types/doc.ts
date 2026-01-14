@@ -9,3 +9,16 @@ export const DocProcessingStatus = {
 
 export type DocProcessingStatus = (typeof DocProcessingStatus)[keyof typeof DocProcessingStatus];
 
+// 定义嵌入配置接口
+export interface EmbedderConfig {
+    processingStatus?: DocProcessingStatus;
+    contentSummary?: string;
+    contentLength?: number;
+    chunksCount?: number;
+    processingError?: string;
+    processingMeta?: string;
+    embeddingCreatedAt?: Date;
+    embeddingUpdatedAt?: Date;
+    embedderId?: string;
+}
+

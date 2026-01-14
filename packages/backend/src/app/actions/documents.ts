@@ -2,17 +2,19 @@
 
 import { prisma } from '@/lib/prisma';
 import { revalidatePath } from 'next/cache';
-import { lightragClient } from '@/lib/rpc-client';
 import { saveFile, deleteFile } from '@/lib/file-storage';
 import fs from 'fs';
 import path from 'path';
 import type { Document, Prisma } from '.prisma/client';
 import { extractTextFromFile } from '@/lib/document-parser';
-import { ActionResponse, createSuccessResponse, createErrorResponse } from '@/lib/error-handler';
-import { StorageConfig, FileType } from '@/config/storage';
-import { computeMdHashId } from '@/lib/utils';
-import { DocProcessingStatus } from '@/types/doc';
+import { ActionResponse, createSuccessResponse, createErrorResponse, AppError, ErrorCodes } from '@/lib/response-handler';
+import { StorageConfig } from '@/config/storage';
+import { DocProcessingStatus, EmbedderConfig } from '@/types/doc';
+import documentHandler from '@/lib/document-embed';
+import { rpc } from '@/lib/rpc';
+import { getCurrentUser } from './user';
 
+// Document Form Types
 export interface DocumentForm {
   title: string;
   content?: string | null;
@@ -22,233 +24,189 @@ export interface DocumentForm {
   filePath?: string | null;
   fileName?: string | null;
   fileSize?: number | null;
+  parentId?: number | null;
+  isFolder?: boolean;
 }
 
-interface PaginatedResult<T> {
-  data: T[];
+interface DocumentWithChildren extends Document {
+  _count?: {
+    children: number;
+  };
+  childCount?: number;
+}
+
+interface PaginatedDocumentResult {
+  data: DocumentWithChildren[];
   total: number;
-  page: number;
-  pageSize: number;
 }
 
-// 添加一个辅助函数来生成摘要
+interface DocumentFilter {
+  excludeFolders?: boolean;
+}
+
+export interface DocumentPathItem {
+  id: string;
+  title: string;
+}
+
+// Helper Functions
 function generateSummary(content: string | null): string | null {
   if (!content) return null;
   return content.slice(0, 100).trim();
 }
 
-
-
+// Document Actions
 export async function getDocument(id: string): Promise<ActionResponse<Document>> {
- 
   try {
     const document = await prisma.document.findUnique({
       where: {
-        id: parseInt(id),
+        id: id,
         isDeleted: false
-      }
+      },
     });
 
     if (!document) {
-      return createErrorResponse('文档不存在');
+      return createErrorResponse(new AppError('文档不存在', ErrorCodes.NOT_FOUND));
     }
 
-    let embeddingStatus = {
-      status: document.processingStatus as DocProcessingStatus,
-      contentSummary: document.contentSummary,
-      contentLength: document.contentLength ?? 0,
-      createdAt: document.embeddingCreatedAt,
-      updatedAt: document.embeddingUpdatedAt,
-      chunksCount: document.chunksCount ?? 0,
-      error: document.processingError,
-      metadata: document.processingMeta ? JSON.parse(document.processingMeta) : {}
-    };
-
-    console.log('getDocument',  document)
-    // Only fetch status from lightrag if document is not in final state
-    if (document.processingStatus !== DocProcessingStatus.PROCESSED &&
-      document.processingStatus !== DocProcessingStatus.FAILED) {
-      try {
-        const status = await lightragClient.getDocStatus(document.hashId);
-
-        if (status) {
-          console.log('status', status)
-          // Extract the actual status value from the Python enum format
-          const lightragStatus = typeof status.status === 'string'
-            ? status.status
-            : (status.status as any)?.toString()?.split("'")[1] ?? status.status;
-
-          // Map lightrag status to our status
-          const statusMap: Record<string, DocProcessingStatus> = {
-            'pending': DocProcessingStatus.PENDING,
-            'processing': DocProcessingStatus.PROCESSING,
-            'processed': DocProcessingStatus.PROCESSED,
-            'failed': DocProcessingStatus.FAILED,
-            'none': DocProcessingStatus.NONE
-          };
-
-          const processedStatus = statusMap[lightragStatus.toLowerCase()] || DocProcessingStatus.NONE;
-
-          // Update document in database
-          const updateData: Prisma.DocumentUpdateInput = {
-            processingStatus: processedStatus,
-            contentSummary: status.content_summary,
-            contentLength: status.content_length,
-            chunksCount: status.chunks_count,
-            processingError: status.error,
-            processingMeta: status.metadata ? JSON.stringify(status.metadata) : null,
-            embeddingUpdatedAt: new Date()
-          };
-
-          await prisma.document.update({
-            where: { id: parseInt(id) },
-            data: updateData
-          });
-
-          // Update embedding status with new data
-          embeddingStatus = {
-            status: processedStatus,
-            contentSummary: status.content_summary,
-            contentLength: status.content_length ?? 0,
-            createdAt: document.embeddingCreatedAt,
-            updatedAt: new Date(),
-            chunksCount: status.chunks_count ?? 0,
-            error: status.error,
-            metadata: status.metadata ?? {}
-          };
-        }
-      } catch (error) {
-        console.error('Failed to fetch embedding status:', error);
-      }
-    }
-
-    return createSuccessResponse({
-      ...document,
-      embeddingStatus
-    });
+  
+    return createSuccessResponse(document);
   } catch (error) {
+    console.error('Get document error:', error);
     return createErrorResponse(error instanceof Error ? error : new Error('获取文档失败'));
   }
 }
 
-export async function getDocuments(page = 1, pageSize = 10): Promise<ActionResponse<PaginatedResult<Document>>> {
+export async function getDocuments(
+  page: number = 1,
+  pageSize: number = 10,
+  parentId: string | null = null,
+  filter?: DocumentFilter
+): Promise<ActionResponse<PaginatedDocumentResult>> {
   try {
     const skip = (page - 1) * pageSize;
+
+    const where: Prisma.DocumentWhereInput = {
+      isDeleted: false,
+      ...(parentId !== undefined && { parentId: parentId })
+    };
+
+    if (filter?.excludeFolders) {
+      where.fileType = { not: 'folder' };
+    }
+
+    console.log(where);
     const [documents, total] = await Promise.all([
       prisma.document.findMany({
-        where: {
-          isDeleted: false
+        where,
+        orderBy: {
+          createdAt: 'desc'
         },
-        orderBy: { updatedAt: 'desc' },
         skip,
-        take: pageSize,
+        take: pageSize
       }),
       prisma.document.count({
-        where: {
-          isDeleted: false
-        }
+        where
       })
     ]);
 
-    return createSuccessResponse({
-      data: documents,
-      total,
-      page,
-      pageSize
+    return createSuccessResponse({ 
+      data: documents, 
+      total 
     });
   } catch (error) {
-    return createErrorResponse(error instanceof Error ? error : new Error('获取文档列表失败'));
-  }
-}
-
-export async function setRagType(type: 'naive' | 'graph'): Promise<ActionResponse<void>> {
-  try {
-    lightragClient.setRagType(type);
-    return createSuccessResponse(undefined);
-  } catch (error) {
-    return createErrorResponse(error instanceof Error ? error : new Error('切换RAG类型失败'));
+    console.error('Failed to get documents:', error);
+    return createErrorResponse(new Error('获取文档列表失败'));
   }
 }
 
 export async function createDocument(document: DocumentForm): Promise<ActionResponse<Document>> {
   try {
-    // 如果没有提供摘要但有内容，则生成摘要
     const summary = document.summary ?? generateSummary(document.content ?? null);
-    const hashId = computeMdHashId(document.content ?? '', 'doc-');
-
+    const user = await getCurrentUser();
+    const userData = user.data;
+    const embedder_id = userData?.settings?.embeddingModelId
     const documentData: Prisma.DocumentCreateInput = {
       title: document.title,
       content: document.content ?? null,
-      contentSummary: summary,
+      summary: summary,
       tags: document.tags ?? '',
-      fileType: document.fileType ?? 'txt',
+      fileType: document.isFolder ? 'folder' : (document.fileType ?? 'txt'),
       isDeleted: false,
-      hashId: hashId,
-      processingStatus: DocProcessingStatus.PENDING,
-      contentLength: document.content?.length ?? 0,
-      embeddingCreatedAt: new Date(),
-      embeddingUpdatedAt: new Date()
+      hashId: "",
+      embedderConfig: {
+        processingStatus: DocProcessingStatus.PENDING,
+        contentSummary: summary,
+        contentLength: document.content?.length ?? 0,
+        embedderId: embedder_id,
+        embeddingCreatedAt: new Date(),
+        embeddingUpdatedAt: new Date()
+      },
+      isFolder: document.isFolder ?? false,
+      parent: document.parentId ? { connect: { id: String(document.parentId) } } : undefined
     };
 
     const newDocument = await prisma.document.create({
       data: documentData
     });
 
-    if (newDocument?.content&&newDocument?.content?.length > 0) {
-
-      // Send document to Python backend via RPC in background
+    if (!document.isFolder && document.content && document.content.length > 0) {
       Promise.resolve().then(async () => {
         try {
-          await lightragClient.addDocument(document.content ?? '', {
-            id: newDocument.id,
-            hashId: hashId,
-            title: document.title,
-            tags: document.tags ?? '',
-            fileType: document.fileType ?? ''
+          const result = await documentHandler.handleDocumentEmbedding(newDocument, document.content ?? '', {
+            embedder_id: embedder_id,
           });
+          console.log(result);
+          if (result) {
+            await prisma.document.update({
+              where: { id: newDocument.id },
+              data: {   
+                embedderConfig: {
+                  processingStatus: DocProcessingStatus.PROCESSED,
+                  processingError: '',
+                  processingMeta: '',
+                  embeddingUpdatedAt: new Date()
+                }
+              }
+            });
+          }
         } catch (error) {
           console.error('Failed to send document to RAG backend:', error);
-          // Update document status to FAILED if sending to RAG backend fails
-          await prisma.document.update({
-            where: { id: newDocument.id },
-            data: {
-              processingStatus: DocProcessingStatus.FAILED,
-              processingError: error instanceof Error ? error.message : '发送到RAG后端失败',
-              embeddingUpdatedAt: new Date()
-            }
-          });
         }
       });
     }
 
-
     revalidatePath('/documents');
     return createSuccessResponse(newDocument);
   } catch (error) {
+    console.error('Create document error:', error);
     return createErrorResponse(error instanceof Error ? error : new Error('创建文档失败'));
   }
 }
 
 export async function updateDocument(id: string, document: DocumentForm): Promise<ActionResponse<Document>> {
   try {
-    // 如果没有提供摘要但有内容，则生成摘要
-    const summary = document.summary ?? generateSummary(document.content ?? null);
-    const hashId = computeMdHashId(document.content ?? '', 'doc-');
-
+    const summary = generateSummary(document.content ?? null);
     const documentData: Prisma.DocumentUpdateInput = {
       title: document.title,
       content: document.content ?? '',
-      contentSummary: generateSummary(document.content ?? null),
+      summary: summary,
       tags: document.tags ?? '',
-      hashId: hashId,
-      processingStatus: DocProcessingStatus.PENDING,
-      contentLength: document.content?.length ?? 0,
-      embeddingUpdatedAt: new Date()
+      hashId: '',
+      embedderConfig: {
+        processingStatus: DocProcessingStatus.PENDING,
+        contentSummary: summary,
+        contentLength: document.content?.length ?? 0,
+        embeddingUpdatedAt: new Date()
+      }
     };
+
+    const user = await getCurrentUser();
+    const userData = user.data;
 
     const updatedDocument = await prisma.document.update({
       where: {
-        id: parseInt(id),
+        id: id,
         isDeleted: false
       },
       data: documentData
@@ -257,24 +215,24 @@ export async function updateDocument(id: string, document: DocumentForm): Promis
     // Send document to Python backend via RPC in background
     Promise.resolve().then(async () => {
       try {
-        await lightragClient.updateDocument(document.content ?? '', {
-          id: updatedDocument.id,
-          hashId: hashId,
-          title: document.title,
-          tags: document.tags ?? '',
-          fileType: updatedDocument.fileType ?? ''
+        const result = await documentHandler.updateDocumentEmbedding(updatedDocument, document.content ?? '', { 
+          isUpdate: true,
+          embedder_id: userData?.settings?.embeddingModelId,
+        });
+        console.log(result);
+        await prisma.document.update({
+          where: { id: updatedDocument.id },
+          data: {   
+            embedderConfig: {
+              processingStatus: DocProcessingStatus.PROCESSED,
+              processingError: '',
+              processingMeta: '',
+              embeddingUpdatedAt: new Date()
+            }
+          }
         });
       } catch (error) {
         console.error('Failed to send document to RAG backend:', error);
-        // Update document status to FAILED if sending to RAG backend fails
-        await prisma.document.update({
-          where: { id: updatedDocument.id },
-          data: {
-            processingStatus: DocProcessingStatus.FAILED,
-            processingError: error instanceof Error ? error.message : '发送到RAG后端失败',
-            embeddingUpdatedAt: new Date()
-          }
-        });
       }
     });
 
@@ -286,32 +244,62 @@ export async function updateDocument(id: string, document: DocumentForm): Promis
   }
 }
 
-export async function deleteDocument(id: string): Promise<ActionResponse<Document>> {
+
+export async function updateDocumentTitle(id: string, title: string): Promise<ActionResponse<Document>> {
   try {
-    const document = await prisma.document.findUnique({
-      where: { id: parseInt(id) }
+    const documentData: Prisma.DocumentUpdateInput = {
+      title: title,
+    };
+
+    const updatedDocument = await prisma.document.update({
+      where: {
+        id: id,
+        isDeleted: false
+      },
+      data: documentData
     });
 
 
-    console.log('document', document)
-    if (document?.filePath) {
+
+    revalidatePath('/documents');
+    revalidatePath(`/documents/${id}`);
+    return createSuccessResponse(updatedDocument);
+  } catch (error) {
+    return createErrorResponse(error instanceof Error ? error : new Error('更新文档标题失败'));
+  }
+}
+
+export async function deleteDocument(id: string): Promise<ActionResponse<Document>> {
+  try {
+    const document = await prisma.document.findUnique({
+      where: {  id }
+    });
+
+    if (!document) {
+      return createErrorResponse(new AppError('文档不存在', ErrorCodes.NOT_FOUND));
+    }
+
+    // Delete the file if it exists
+    if (document.filePath) {
       deleteFile(document.filePath);
     }
 
     const response = await prisma.document.update({
-      where: { id: parseInt(id) },
+      where: { id: id },
       data: { isDeleted: true }
     });
 
-    const hashId = document?.hashId;
-    // Send document to Python backend via RPC in background
-    Promise.resolve().then(async () => {
-      try {
-        await lightragClient.deleteDocument(hashId);
-      } catch (error) {
-        console.error('Failed to send document to RAG backend:', error);
-      }
-    });
+    // Delete document from Python backend via RPC in background
+    if (document.id) {
+      Promise.resolve().then(async () => {
+        try {
+          const result = await documentHandler.deleteDocumentEmbedding(document.id.toString());
+          console.log(result);
+        } catch (error) {
+          console.error('Failed to delete document from RAG backend:', error);
+        }
+      });
+    }
 
     revalidatePath('/documents');
     return createSuccessResponse(response);
@@ -323,30 +311,43 @@ export async function deleteDocument(id: string): Promise<ActionResponse<Documen
 export async function deleteEmbedding(id: string): Promise<ActionResponse<void>> {
   try {
     const document = await prisma.document.findUnique({
-      where: { id: parseInt(id) },
-      select: { hashId: true }
+      where: { id: id },
+      select: { id: true }
     });
 
-    if (!document?.hashId) {
-      return createErrorResponse(new Error('文档不存在或没有嵌入'));
+    if (!document) {
+      return createErrorResponse(new AppError('文档不存在或没有嵌入', ErrorCodes.NOT_FOUND));
     }
 
-    await lightragClient.deleteDocument(document.hashId);
-
-    // 更新文档状态
-    await prisma.document.update({
-      where: { id: parseInt(id) },
-      data: {
-        processingStatus: DocProcessingStatus.NONE,
-        contentSummary: null,
-        contentLength: null,
-        chunksCount: null,
-        processingError: null,
-        processingMeta: null,
-        embeddingUpdatedAt: new Date()
-      }
-    });
-
+    const result = await documentHandler.deleteDocumentEmbedding(document.id.toString());
+    console.log(result);
+    if (result) {
+      const updatedDocument = await prisma.document.update({
+        where: { id: id },
+        data: {
+          embedderConfig: {
+            processingStatus: DocProcessingStatus.NONE,
+            processingError: '',
+            processingMeta: '',
+            embeddingUpdatedAt: new Date()
+          }
+        }
+      });
+      console.log(updatedDocument);
+    }
+    else {
+      const updatedDocument = await prisma.document.update({
+        where: { id: id },
+        data: {
+          embedderConfig: {
+            processingStatus: DocProcessingStatus.FAILED,
+            processingError: '删除失败',
+            embeddingUpdatedAt: new Date()
+          }
+        }
+      });
+      console.log(updatedDocument);
+    }
     revalidatePath('/documents');
     return createSuccessResponse(undefined);
   } catch (error) {
@@ -374,53 +375,42 @@ async function extractTextContent(file: File, fileType: string): Promise<string>
 export async function uploadDocument(formData: FormData): Promise<ActionResponse<Document>> {
   const file = formData.get('file') as File;
   if (!file) {
-    return createErrorResponse('请选择文件');
+    return createErrorResponse(new AppError('请选择文件', ErrorCodes.VALIDATION_ERROR));
   }
 
-  // Get file extension
   const fileType = file.name.split('.').pop()?.toLowerCase() || '';
 
-  // Validate file type
   if (!StorageConfig.SUPPORTED_FILE_TYPES.includes(fileType as any)) {
-    return createErrorResponse(`不支持的文件类型。支持的类型: ${StorageConfig.SUPPORTED_FILE_TYPES.join(', ')}`);
+    return createErrorResponse(new AppError(`不支持的文件类型。支持的类型: ${StorageConfig.SUPPORTED_FILE_TYPES.join(', ')}`, ErrorCodes.VALIDATION_ERROR));
   }
 
-  // Validate file size
   if (file.size > StorageConfig.MAX_FILE_SIZE) {
-    return createErrorResponse('文件大小不能超过5MB');
+    return createErrorResponse(new AppError('文件大小不能超过5MB', ErrorCodes.VALIDATION_ERROR));
   }
 
   try {
-    // Save file to local storage
     const storagePath = StorageConfig.UPLOAD_DIR;
-    console.log('storagePath', storagePath)
+ 
     const { filePath, fileName, fileSize } = await saveFile(file, storagePath);
-
-    // Extract text content from the file
-    const textContent = await extractTextContent(file, fileType);
-    if (!textContent) {
-      return createErrorResponse('无法提取文件内容');
-    }
-
-    // Generate summary and hashId
-    const summary = textContent.slice(0, 200).trim();
-    const hashId = computeMdHashId(textContent, 'doc-');
-
+    const fullAbsolutePath = path.join(storagePath, filePath)
+    console.log(fullAbsolutePath);
     const documentData: Prisma.DocumentCreateInput = {
       title: fileName,
-      content: textContent,
-      contentSummary: generateSummary(textContent),
+      content: '',
+      summary: '',
       filePath,
       fileName,
       fileSize,
       fileType,
       tags: '',
       isDeleted: false,
-      hashId: hashId,
-      processingStatus: DocProcessingStatus.PENDING,
-      contentLength: textContent.length,
-      embeddingCreatedAt: new Date(),
-      embeddingUpdatedAt: new Date()
+      hashId: '',
+      embedderConfig: {
+        processingStatus: DocProcessingStatus.PENDING,
+        contentLength: 0,
+        embeddingCreatedAt: new Date(),
+        embeddingUpdatedAt: new Date()
+      }
     };
 
     const newDocument = await prisma.document.create({
@@ -430,13 +420,7 @@ export async function uploadDocument(formData: FormData): Promise<ActionResponse
     // Send document to Python backend via RPC in background
     Promise.resolve().then(async () => {
       try {
-        await lightragClient.addDocument(textContent, {
-          id: newDocument.id,
-          hashId: hashId,
-          title: fileName,
-          tags: '',
-          fileType
-        });
+        await documentHandler.handleDocumentEmbedding(newDocument, '');
       } catch (error) {
         console.error('Failed to send document to RAG backend:', error);
       }
@@ -458,13 +442,13 @@ export async function downloadDocument(id: string): Promise<ActionResponse<{
   try {
     const document = await prisma.document.findUnique({
       where: {
-        id: parseInt(id),
+        id: id,
         isDeleted: false
       }
     });
 
     if (!document) {
-      return createErrorResponse('文档不存在');
+      return createErrorResponse(new AppError('文档不存在', ErrorCodes.NOT_FOUND));
     }
 
     if (!document.filePath) {
@@ -476,17 +460,10 @@ export async function downloadDocument(id: string): Promise<ActionResponse<{
       });
     }
 
-    let fullPath;
-    if (path.isAbsolute(document.filePath)) {
-      fullPath = document.filePath;
-    } else if (document.filePath.startsWith('Users/')) {
-      fullPath = '/' + document.filePath;
-    } else {
-      fullPath = path.join(process.cwd(), document.filePath);
-    }
+    const fullPath = documentHandler.getDocumentFullPath(document);
 
     if (!fs.existsSync(fullPath)) {
-      return createErrorResponse('文件不存在');
+      return createErrorResponse(new AppError('文件不存在', ErrorCodes.NOT_FOUND));
     }
 
     // Read file as binary data
@@ -513,82 +490,238 @@ export async function reembedDocument(id: string): Promise<ActionResponse<Docume
   try {
     const document = await prisma.document.findUnique({
       where: {
-        id: parseInt(id),
+        id: id,
         isDeleted: false
       }
     });
-
+ 
     if (!document) {
-      return createErrorResponse('文档不存在');
-    }
-
-    let textContent = document.content;
-    const hashId = document.hashId;
-
-
-    // If it's a file-based document, re-extract the text content
-    if (document.filePath && document.fileType) {
-      let fullPath;
-      if (path.isAbsolute(document.filePath)) {
-        fullPath = document.filePath;
-      } else if (document.filePath.startsWith('Users/')) {
-        fullPath = '/' + document.filePath;
-      } else {
-        fullPath = path.join(process.cwd(), document.filePath);
-      }
-
-      if (!fs.existsSync(fullPath)) {
-        return createErrorResponse('文件不存在');
-      }
-
-      // Read file content
-      const fileBuffer = fs.readFileSync(fullPath);
-      try {
-        textContent = await extractTextFromFile(fileBuffer, document.fileType);
-        if (!textContent) {
-          return createErrorResponse('无法提取文件内容');
-        }
-      } catch (error) {
-        console.error('Failed to extract text from file:', error);
-        return createErrorResponse('提取文件内容失败');
-      }
-    }
-
-    if (!textContent) {
-      return createErrorResponse('文档内容为空');
+      return createErrorResponse(new AppError('文档不存在', ErrorCodes.NOT_FOUND));
     }
 
     // Update document status to PENDING before starting reembedding
     await prisma.document.update({
-      where: { id: parseInt(id) },
+      where: { id: id },
       data: {
-        processingStatus: DocProcessingStatus.PENDING,
-        processingError: null,
-        processingMeta: null,
-        embeddingUpdatedAt: new Date()
+        embedderConfig: {
+          processingStatus: DocProcessingStatus.PENDING,
+          processingError: '',
+          processingMeta: '',
+          embeddingUpdatedAt: new Date()
+        }
       }
     });
 
-    // Start reembedding process in background
+
     Promise.resolve().then(async () => {
       try {
-        await lightragClient.reembedDocument(textContent, {
-          id: document.id,
-          hashId: hashId,
-          title: document.title,
-          tags: document.tags ?? '',
-          fileType: document.fileType ?? ''
+        console.log('Reembedding document:', id);
+        const result = await documentHandler.updateDocumentEmbedding(document, '', {
+          isUpdate: true,
+          source_type: document.fileType ?? 'text'
         });
+        console.log(result);
         console.log('Document reembedding completed for id:', id);
+
+        if (result) {
+         await prisma.document.update({
+            where: { id: document.id },
+            data: {
+              embedderConfig: {
+                processingStatus: DocProcessingStatus.PROCESSED,
+                processingError: '',
+                processingMeta: '',
+                embeddingUpdatedAt: new Date()
+              }
+            }
+          });
+        }
+        else {
+          await prisma.document.update({
+            where: { id: document.id },
+            data: {
+              embedderConfig: {
+                processingStatus: DocProcessingStatus.FAILED,
+                processingError: '重新嵌入失败',
+                processingMeta: '',
+                embeddingUpdatedAt: new Date()
+              }
+            }
+          });
+        }
+
       } catch (error) {
         console.error('Failed to re-embed document:', error);
-
       }
     });
 
-    // Return immediately to not block the UI
     return createSuccessResponse(document);
   } catch (error) {
     return createErrorResponse(error instanceof Error ? error : new Error('重新嵌入文档失败'));
   }
-} 
+}
+
+// Update document folder
+export async function updateDocumentFolder(
+  id: string,
+  parentId: string | null
+): Promise<ActionResponse<Document>> {
+  try {
+    const documentData: Prisma.DocumentUpdateInput = {
+      parent: parentId ? { connect: { id: parentId } } : { disconnect: true }
+    };
+
+    const updatedDocument = await prisma.document.update({
+      where: {
+        id: id,
+        isDeleted: false
+      },
+      data: documentData
+    });
+
+    revalidatePath('/documents');
+    return createSuccessResponse(updatedDocument);
+  } catch (error) {
+    return createErrorResponse(error instanceof Error ? error : new Error('更新文档文件夹失败'));
+  }
+}
+
+export async function createFolder(title: string, parentId?: number | null): Promise<ActionResponse<Document>> {
+  try {
+    const folderData: DocumentForm = {
+      title,
+      isFolder: true,
+      parentId: parentId ?? null,
+      fileType: 'folder'
+    };
+
+    return await createDocument(folderData);
+  } catch (error) {
+    console.error('Create folder error:', error);
+    return createErrorResponse(error instanceof Error ? error : new Error('创建文件夹失败'));
+  }
+}
+
+export async function getDocumentPath(id: string): Promise<ActionResponse<DocumentPathItem[]>> {
+  try {
+    const path: DocumentPathItem[] = [];
+    let currentDoc = await prisma.document.findUnique({
+      where: {
+        id: id,
+        isDeleted: false
+      },
+      select: {
+        id: true,
+        title: true,
+        parent: {
+          select: {
+            id: true
+          }
+        }
+      }
+    });
+
+    if (!currentDoc) {
+      return createErrorResponse(new AppError('文档不存在', ErrorCodes.NOT_FOUND));
+    }
+
+    path.unshift({ id: currentDoc.id, title: currentDoc.title });
+
+    while (currentDoc.parent?.id) {
+      currentDoc = await prisma.document.findUnique({
+        where: {
+          id: currentDoc.parent.id,
+          isDeleted: false
+        },
+        select: {
+          id: true,
+          title: true,
+          parent: {
+            select: {
+              id: true
+            }
+          }
+        }
+      });
+
+      if (!currentDoc) break;
+      path.unshift({ id: currentDoc.id, title: currentDoc.title });
+    }
+
+    return createSuccessResponse(path);
+  } catch (error) {
+    console.error('Failed to fetch document path:', error);
+    return createErrorResponse(error instanceof Error ? error : new Error('获取文档路径失败'));
+  }
+}
+
+export async function searchDocuments(query: string) {
+  try {
+    const user = await getCurrentUser();  
+    const userData = user.data;
+    const response = await documentHandler.searchDocuments(query, {
+      user_id: userData?.id ?? 'admin',
+      embedder_id: userData?.settings?.embeddingModelId ?? 'alibaba:text-embedding-v3'
+    });
+
+    console.log(response);
+    return response;
+  } catch (error) {
+    console.error('Error searching documents:', error);
+    return createErrorResponse(error instanceof Error ? error : new Error('搜索文档失败'));
+  }
+}
+
+/**
+ * Updates a document's processing status in the embedderConfig field
+ * @param id Document ID
+ * @param status Processing status
+ * @param error Optional error message
+ * @param meta Optional processing metadata
+ */
+export async function updateDocumentProcessingStatus(
+  id: string,
+  status: DocProcessingStatus,
+  error: string = '',
+  meta: string = ''
+): Promise<ActionResponse<Document>> {
+  try {
+    // First get the current document to preserve existing embedderConfig values
+    const currentDoc = await prisma.document.findUnique({
+      where: { id }
+    });
+
+    if (!currentDoc) {
+      return createErrorResponse(new Error('Document not found'));
+    }
+
+    // Parse existing embedderConfig or create a new one
+    let currentConfig: any = {};
+    if (currentDoc.embedderConfig) {
+      currentConfig = typeof currentDoc.embedderConfig === 'string' 
+        ? JSON.parse(currentDoc.embedderConfig) 
+        : currentDoc.embedderConfig;
+    }
+
+    // Update the embedderConfig with new values
+    const updatedConfig = {
+      ...currentConfig,
+      processingStatus: status,
+      processingError: error,
+      processingMeta: meta,
+      embeddingUpdatedAt: new Date()
+    };
+
+    // Update the document with the new embedderConfig
+    const updatedDocument = await prisma.document.update({
+      where: { id },
+      data: {
+        embedderConfig: updatedConfig as Prisma.InputJsonValue
+      }
+    });
+
+    return createSuccessResponse(updatedDocument);
+  } catch (error) {
+    return createErrorResponse(error instanceof Error ? error : new Error('更新文档处理状态失败'));
+  }
+}

@@ -6,7 +6,7 @@ import { IMessage, MessageStatus } from '@/types/conversation';
 
 
 
-export async function getMessages(conversationId: number) {
+export async function getMessages(conversationId: string) {
   try {
     const messages = await prisma.message.findMany({
       where: {
@@ -33,7 +33,7 @@ export async function getMessages(conversationId: number) {
 }
 
 export async function createMessage(
-  conversationId: number, 
+  conversationId: string, 
   content: string, 
   role: 'user' | 'assistant'
 ) {

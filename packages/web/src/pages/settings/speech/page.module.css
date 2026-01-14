@@ -1,0 +1,13 @@
+.settingsContainer { max-width: 800px; margin: 0 auto; padding: 24px; } .form { margin-top: 24px; } .submitButton { margin-top: 16px; }
+
+.borderedSelect {
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 1px;
+  transition: all 0.3s ease;
+}
+
+.borderedSelect:hover {
+  border-color: #4096ff;
+  box-shadow: 0 2px 8px rgba(64, 150, 255, 0.1);
+}

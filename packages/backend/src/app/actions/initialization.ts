@@ -1,11 +1,11 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
-import { Settings, User } from '@/types/settings'
+import { Settings } from '@/types/settings'
 
 import { getCurrentUser } from './user'
-import { createErrorResponse, createSuccessResponse } from '@/lib/error-handler'
-import { hasOneProviderConfigured } from './provider'
+import { createErrorResponse, createSuccessResponse } from '@/lib/response-handler'
+import { hasOneProviderConfigured, getProviderSettings } from './provider'
 
 export async function saveInitialSettings() {
   try {
@@ -15,22 +15,22 @@ export async function saveInitialSettings() {
         username: 'admin',
         theme: 'light',
       }
-    }) as User;
+    }) ;
 
     // Then create settings linked to user with default values
     const settings = await prisma.settings.create({
       data: {
-        initialized: true,
+        initialized: false,
         userId: user.id,
-        vectorDb: 'chroma',
-        embeddingModelId: null,
-        embeddingProviderId: null,
+        vectorDb: 'Milvus',
+        embeddingModelId: 'ollama:nomic-embed-text',
+        llmModelId: 'ollama:qwen2.5:7b',
         chunkSize: 1000,
-        overlap: 200,
+        overlap: 100,
         radius: 0.6,
         ragType: 'naiverag',
-        speechModel: 'whisper',
-        transcriptionModel: 'whisper'
+        speechModelId: null,
+        transcriptionModelId: null
       }
     }) as Settings;
     return createSuccessResponse(settings);
@@ -108,8 +108,13 @@ export async function checkInitialization() {
         userId: currentUser.settings?.userId || -1
       }
     });
-    console.log(settings)
-    return createSuccessResponse({ initialized: Boolean(settings?.initialized) });
+
+    const init = Boolean(settings?.initialized)
+    if (init === false) {
+      return createErrorResponse('Settings not found');
+    }
+   
+    return createSuccessResponse({ initialized: init });
   } catch (error) {
     console.error('Failed to check initialization status:', error);
     return createErrorResponse('Failed to check initialization status');
@@ -140,9 +145,7 @@ export async function checkInitializationSteps() {
         userId: currentUser.settings?.userId || -1
       },
       include: {
-        user: true,
-        embeddingProvider: true,
-        embeddingModel: true
+        user: true
       }
     });
 
@@ -160,12 +163,9 @@ export async function checkInitializationSteps() {
     };
 
     // Check Profile Step
-    console.log(settings.user);
     if (!settings.user?.username) {
       status.profileCompleted = false;
-      if (!settings.user?.username) {
-        status.missingFields.push('username');
-      }
+      status.missingFields.push('username');
     } else {
       status.profileCompleted = true;
     }
@@ -179,13 +179,16 @@ export async function checkInitializationSteps() {
     }
 
     // Check Provider Step
-    if (!settings.embeddingProvider) {
-      status.missingFields.push('embedding provider');
+    if (!settings.llmModelId) {
+      status.missingFields.push('LLM model');
     }
-    if (!settings.embeddingModel) {
+    if (!settings.embeddingModelId) {
       status.missingFields.push('embedding model');
     }
-    status.providerCompleted = !!(await hasOneProviderConfigured());
+    
+    // Get provider settings and check if at least one is configured
+    const providerSettingsResponse = await getProviderSettings();
+    status.providerCompleted = !!(await hasOneProviderConfigured(providerSettingsResponse.data));
 
     // Check RAG Configuration
     const requiredRagFields = {

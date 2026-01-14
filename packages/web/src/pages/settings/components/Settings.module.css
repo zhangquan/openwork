@@ -1,0 +1,142 @@
+.container {
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.headerTitle {
+  display: flex;
+  flex-direction: column;
+}
+
+.header h2 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.header :global(.anticon) {
+  margin-right: 8px;
+}
+
+.card {
+  height: 100%;
+  padding: 24px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: transparent;
+}
+
+.cardIcon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.card:hover .cardIcon {
+  transform: scale(1.1);
+}
+
+.cardTitle {
+  margin: 16px 0 8px !important;
+  font-weight: 600 !important;
+}
+
+.cardDescription {
+  display: block;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.headerDescription {
+  margin-top: 8px;
+}
+
+.section {
+  height: 100%;
+  transition: all 0.3s ease;
+  border-radius: 8px !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03), 
+              0 1px 6px -1px rgba(0, 0, 0, 0.02), 
+              0 2px 4px 0 rgba(0, 0, 0, 0.02) !important;
+  margin-bottom: 24px;
+}
+
+.section:hover {
+  box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.08) !important;
+}
+
+.form {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.actions :global(.ant-space) {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.ragTypeDescription {
+  margin-top: 8px;
+}
+
+.ragTypeDescription ul {
+  margin-top: 8px;
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.ragTypeDescription li {
+  margin-bottom: 8px;
+}
+
+.ragTypeDescription li:last-child {
+  margin-bottom: 0;
+}
+
+.borderedSelect {
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  padding: 1px;
+  transition: all 0.3s ease;
+}
+
+.borderedSelect:hover {
+  border-color: #4096ff;
+  box-shadow: 0 2px 8px rgba(64, 150, 255, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .header {
+    margin-bottom: 24px;
+  }
+} 

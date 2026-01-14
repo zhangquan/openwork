@@ -1,0 +1,24 @@
+.bottomMenuContainer {
+  margin-top: auto;
+  background: white;
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem;
+}
+
+
+.bottomMenuContainer :global(.ant-menu) {
+  border-inline-end: none !important;
+}
+
+.bottomMenu {
+  border-bottom: none !important;
+}
+
+
+.bottomMenu :global(.ant-menu-item-selected) {
+  background-color: transparent !important;
+} 

@@ -6,19 +6,25 @@
     "*"
   ],
   "scripts": {
-    "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "start_py": "cd packages/pyapi && python -m app",
+    "dev": "npm run dev:py & npm run dev:node & npm run dev:web",
+    "dev:py": "cd pyapi && python -m app",
     "start_py_rpc": "cd packages/pyapi && python start_rpc",
-    "start_ts": "cd packages/nextjs && npm run dev",
-    "build_db": "cd packages/nextjs && npx prisma migrate reset",
-    "clear_db": "cd packages/nextjs && rm -f ../../../storage/backent_dev.db"
+    "dev:node": "cd packages/backend && npm run dev",
+    "dev:web": "cd packages/web && npm run dev",
+    "build_db": "cd packages/backend && npx prisma migrate reset",
+    "clear_db": "cd packages/backend && rm -f ../../../storage/backent_dev.db",
+    "generate_grpc": "cd pyapi && python3 scripts/generate_grpc.py"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.12.6",
+    "@grpc/proto-loader": "^0.7.13",
     "@langchain/langgraph": "^0.2.44",
+    "electron-serve": "^2.1.1",
     "langchain": "^0.3.15",
-    "pdfjs-dist": "^4.10.38"
+    "pdfjs-dist": "^4.10.38",
+    "react": "^19.0.0"
   }
 }

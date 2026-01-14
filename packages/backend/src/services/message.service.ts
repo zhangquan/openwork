@@ -14,7 +14,7 @@ export class MessageService {
   /**
    * 获取会话的所有消息
    */
-  async findByConversationId(conversationId: number) {
+  async findByConversationId(conversationId: string) {
     return prisma.message.findMany({
       where: { conversationId },
       orderBy: {
@@ -26,7 +26,7 @@ export class MessageService {
   /**
    * 获取单条消息
    */
-  async findById(id: number) {
+  async findById(id: string) {
     return prisma.message.findUnique({
       where: { id },
     });
@@ -35,7 +35,7 @@ export class MessageService {
   /**
    * 更新消息
    */
-  async update(id: number, data: Partial<IMessage>) {
+  async update(id: string, data: Partial<IMessage>) {
     return prisma.message.update({
       where: { id },
       data,
@@ -45,7 +45,7 @@ export class MessageService {
   /**
    * 删除消息
    */
-  async delete(id: number) {
+  async delete(id: string) {
     return prisma.message.delete({
       where: { id },
     });

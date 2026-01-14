@@ -1,0 +1,272 @@
+.container {
+  padding: 24px;
+  margin: 0 auto;
+}
+.pageHeader {
+  margin-bottom: 24px;
+}
+
+.pageContent {
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: center;
+
+}
+
+.contentCard {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 2px 4px rgba(0, 0, 0, 0.03);
+  max-width: 1200px;
+}
+
+
+
+.headerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+}
+
+.headerLeft :global(.ant-breadcrumb) {
+  margin: 0;
+}
+
+.headerLeft :global(.ant-breadcrumb ol) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.headerLeft :global(.ant-breadcrumb-link) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+}
+
+.headerLeft :global(.ant-breadcrumb-link:hover) {
+  color: #1890ff;
+}
+
+.headerLeft :global(.ant-breadcrumb-separator) {
+  margin: 0 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.headerLeft :global(.ant-breadcrumb-link a) {
+  color: rgba(0, 0, 0, 0.45);
+  transition: color 0.3s;
+  text-decoration: none;
+}
+
+.headerLeft :global(.ant-breadcrumb-link a:hover) {
+  color: #1890ff;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+}
+
+.headerContent {
+  padding: 24px 0 0;
+}
+
+.titleSection {
+  margin-bottom: 24px;
+}
+
+.titleWrapper {
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0 !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  line-height: 32px !important;
+  color: rgba(0, 0, 0, 0.88) !important;
+  cursor: pointer;
+}
+
+.titleInput {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.documentMeta {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+}
+
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.content {
+  padding: 0 24px 24px;
+}
+
+.documentContent {
+  background: #fff;
+  border-radius: 8px;
+  min-height: 300px;
+}
+
+/* File preview styles */
+.filePreview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.fileIcon {
+  font-size: 48px;
+  color: #1890ff;
+  margin-bottom: 16px;
+}
+
+.fileName {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.85);
+  margin-bottom: 8px;
+}
+
+.fileSize {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.downloadButton {
+  margin-top: 24px;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.headerIcon {
+  font-size: 20px;
+  color: #8c8c8c;
+  margin-right: 8px;
+}
+
+.mainContent {
+  flex: 1;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+  margin: 24px;
+}
+
+.titleIcon {
+  font-size: 28px;
+  color: #1890ff;
+}
+
+.titleText {
+  transition: all 0.3s ease;
+}
+
+.titleText:hover {
+  color: #1890ff;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.tags {
+  margin-top: 12px;
+}
+
+.document {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.graph {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.switch {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+}
+
+.content :global(.ant-typography) {
+  margin-bottom: 0;
+}
+
+.pdfContainer {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.pdfPage {
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.docContainer {
+  background: #fff;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  min-height: 600px;
+}
+
+.downloadButton:hover {
+  background: #40a9ff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.25) !important;
+}
+
+@media (max-width: 1024px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+} 

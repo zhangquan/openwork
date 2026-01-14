@@ -30,7 +30,7 @@ export class ConversationService {
   /**
    * 获取单个会话及其消息
    */
-  async findById(id: number) {
+  async findById(id: string) {
     return prisma.conversation.findUnique({
       where: { id },
       include: {
@@ -42,7 +42,7 @@ export class ConversationService {
   /**
    * 更新会话
    */
-  async update(id: number, data: Partial<IConversation>) {
+  async update(id: string, data: Partial<IConversation>) {
     return prisma.conversation.update({
       where: { id },
       data,
@@ -52,7 +52,7 @@ export class ConversationService {
   /**
    * 删除会话
    */
-  async delete(id: number) {
+  async delete(id: string) {
     return prisma.conversation.delete({
       where: { id },
     });
@@ -61,7 +61,7 @@ export class ConversationService {
   /**
    * 添加消息到会话
    */
-  async addMessage(conversationId: number, message: Pick<IMessage, 'role' | 'content'>) {
+  async addMessage(conversationId: string, message: Pick<IMessage, 'role' | 'content'>) {
     return prisma.message.create({
       data: {
         ...message,

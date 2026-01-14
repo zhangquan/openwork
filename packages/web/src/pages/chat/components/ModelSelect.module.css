@@ -1,0 +1,429 @@
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  width: 100%;
+  position: relative;
+}
+
+.select {
+  min-width: 200px;
+  transition: all 0.3s ease;
+}
+
+.select :global(.ant-select-selector) {
+  border-radius: 8px !important;
+  height: 40px !important;
+  padding: 4px 12px !important;
+  border: 1px solid #d9d9d9 !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+  transition: all 0.3s ease !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.select:hover :global(.ant-select-selector) {
+  border-color: #4096ff !important;
+  box-shadow: 0 2px 8px rgba(64, 150, 255, 0.1) !important;
+}
+
+.select:global(.ant-select-focused) :global(.ant-select-selector) {
+  border-color: #4096ff !important;
+  box-shadow: 0 0 0 2px rgba(64, 150, 255, 0.2) !important;
+}
+
+.select :global(.ant-select-selection-placeholder) {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+}
+
+.select :global(.ant-select-selection-item) {
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  line-height: normal !important;
+}
+
+/* Hide the original selection text when we have a selection */
+.hasSelection :global(.ant-select-selection-item) {
+  opacity: 0 !important;
+  color: transparent !important;
+}
+
+/* Custom display for selected model */
+.customSelectionDisplay {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: calc(100% - 50px);
+  pointer-events: none;
+  z-index: 1;
+  height: 100%;
+}
+
+.customSelectionDisplay .providerName {
+  font-weight: 500;
+  color: #1677ff;
+}
+
+.customSelectionDisplay .separator {
+  color: #8c8c8c;
+  margin: 0 2px;
+}
+
+.customSelectionDisplay .modelName {
+  color: #262626;
+}
+
+.placeholderContent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.placeholderIcon {
+  font-size: 16px;
+}
+
+.dropdown {
+  padding: 8px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.loadingContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.divider {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.settingsLink {
+  padding: 8px;
+}
+
+.configLink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4096ff;
+  text-decoration: none;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.configLink:hover {
+  background: rgba(64, 150, 255, 0.1);
+  color: #1677ff;
+}
+
+.providerOption,
+.modelOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.providerName,
+.modelName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.statusTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  padding: 2px 8px !important;
+  border-radius: 4px !important;
+  font-weight: 500 !important;
+}
+
+.statusTag :global(.anticon) {
+  font-size: 12px;
+}
+
+.providerSelect {
+  width: 100%;
+}
+
+.providerTrigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modelSelect {
+  width: 100%;
+}
+
+.dropdownTrigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  border-radius: 8px;
+  padding: 0 12px;
+  border: none;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+.dropdownTrigger:hover {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Style for disabled state */
+.dropdownTrigger[disabled] {
+  background-color: transparent;
+  border-color: transparent;
+  color: rgba(0, 0, 0, 0.25);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.modelOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.providerOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.modelName {
+  flex: 1;
+}
+
+.actionButtons {
+  margin-left: 16px;
+}
+
+.statusIcon {
+  font-size: 16px;
+}
+
+.runningStatus {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #52c41a;
+  font-size: 12px;
+}
+
+.runningDot {
+  width: 6px;
+  height: 6px;
+  background-color: #52c41a;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.disabledOption {
+  opacity: 0.5;
+}
+
+.disabledItem {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.modelLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modelList {
+  padding: 4px 0;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.modelItem {
+  padding: 8px 12px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.3s ease;
+  font-size: 14px;
+}
+
+.modelItem:hover {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.sectionTitle {
+  padding: 6px 12px;
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.actionButtons {
+  margin-left: auto;
+  min-width: 80px;
+  justify-content: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modelOption :global(.ant-space-item:first-child) {
+  min-width: 0;
+  margin-right: 5px;
+}
+
+/* Add styles for tags and buttons */
+.modelOption :global(.ant-tag) {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  height: 22px;
+  padding: 0 8px;
+}
+
+.modelOption :global(.ant-btn-link) {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modelOption :global(.ant-btn-link .anticon) {
+  font-size: 16px;
+}
+
+.modelOption :global(.ant-btn-link:hover) {
+  background-color: rgba(0, 0, 0, 0.04);
+  border-radius: 4px;
+}
+
+.providerSelect :global(.ant-select-selector) {
+  height: 36px !important;
+  padding: 0 12px !important;
+}
+
+.providerSelect :global(.ant-select-selection-item) {
+  line-height: 34px !important;
+}
+
+.providerSelect :global(.anticon) {
+  font-size: 16px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.disabledProvider {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.disabledProvider :global(.anticon) {
+  color: rgba(0, 0, 0, 0.25);
+}
+
+.comingSoonTag {
+  font-size: 10px !important;
+  line-height: 16px !important;
+  height: 18px !important;
+  padding: 0 6px !important;
+  background: rgba(0, 0, 0, 0.04) !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  color: rgba(0, 0, 0, 0.45) !important;
+  margin-left: 8px !important;
+}
+
+.providerMenuItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 200px;
+  padding: 4px 0;
+}
+
+.providerMenuItem :global(.ant-space) {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.selectionContent {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: calc(100% - 20px);
+}
+
+.dropdownArrow {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.45);
+}
+
+.providerName {
+  font-weight: 500;
+  color: #1677ff;
+}
+
+.separator {
+  color: #8c8c8c;
+  margin: 0 2px;
+}
+
+.modelName {
+  color: #262626;
+  overflow: hidden;
+  text-overflow: ellipsis;
+} 

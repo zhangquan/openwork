@@ -1,0 +1,540 @@
+.container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.card {
+  background: var(--ant-bg-elevated);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.customSteps {
+  margin-bottom: 24px;
+}
+
+.form {
+  margin-top: 24px;
+}
+
+/* Add styles for the ProviderModelSelect component */
+.form :global(.ant-btn.ant-dropdown-trigger) {
+  border: 1px solid #d9d9d9;
+  border-radius: 6px;
+}
+
+.stepsContent {
+  min-height: 400px;
+  padding: 24px;
+}
+
+.stepActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.customButton {
+  min-width: 120px;
+}
+
+.customInput {
+  width: 100%;
+}
+
+.customSelect {
+  width: 100%;
+}
+
+/* Welcome Step */
+.welcomeStep {
+  text-align: center;
+  padding: 24px;
+}
+
+.welcomeCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.featureCard {
+  text-align: center;
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Profile Step */
+.profileStep {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.avatarUploader {
+  margin-bottom: 16px;
+}
+
+.avatarUploader :global(.ant-upload) {
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 50% !important;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--ant-color-primary-1);
+  border: 2px dashed var(--ant-color-primary-3);
+  transition: all 0.3s;
+}
+
+.avatarUploader :global(.ant-upload:hover) {
+  border-color: var(--ant-color-primary);
+  background: var(--ant-color-primary-2);
+}
+
+.avatarUploader :global(.ant-upload img) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Provider Step */
+.providerGrid {
+  margin-bottom: 24px;
+}
+
+.providerCard {
+  height: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--ant-color-border);
+  background: var(--ant-bg-elevated);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 220px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.providerCard:hover {
+  border-color: var(--ant-primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.selectedCard {
+  border-color: var(--ant-primary-color);
+  background-color: var(--ant-primary-1);
+}
+
+.providerCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.providerHeader {
+  display: flex;
+  flex-direction: column;
+}
+
+.iconWrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--ant-primary-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.providerCard:hover .iconWrapper {
+  transform: scale(1.05);
+  background: var(--ant-primary-2);
+}
+
+.providerActions {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.providerButton {
+  flex: 0 0 auto;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.providerButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.providerButton:active {
+  transform: translateY(0);
+}
+
+.deleteButtonWrapper {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+  z-index: 1;
+}
+
+.providerCard:hover .deleteButtonWrapper {
+  opacity: 1;
+}
+
+.disableButton {
+  opacity: 0.6 !important;
+}
+
+.disableButton:hover {
+  opacity: 1 !important;
+  background: rgba(255, 77, 79, 0.1) !important;
+}
+
+.addProviderCard {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--ant-color-border);
+}
+
+.addProviderContent {
+  text-align: center;
+  color: var(--ant-color-text-secondary);
+}
+
+/* RAG Settings Step */
+.ragSettingsStep {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Complete Step */
+.completeStep {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.successIcon {
+  font-size: 48px;
+  color: var(--ant-color-success);
+  margin-bottom: 24px;
+}
+
+/* Loading States */
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+}
+
+.customSteps :global(.ant-steps-item) {
+  padding: 0 24px;
+  flex: 1;
+}
+
+.customSteps :global(.ant-steps-item-container) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.customSteps :global(.ant-steps-item-title) {
+  font-size: 16px;
+  font-weight: 500;
+  padding-right: 0 !important;
+  white-space: nowrap;
+}
+
+.customSteps :global(.ant-steps-item-icon) {
+  margin-right: 0;
+  margin-bottom: 8px;
+}
+
+.customSteps :global(.ant-steps-item-tail) {
+  margin: 0 12px;
+  padding: 0 24px !important;
+}
+
+.stepsAction {
+  width: 100%;
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.installationGuide {
+  width: 100%;
+  text-align: left;
+}
+
+.installSteps {
+  margin-top: 24px;
+  border-radius: 12px;
+}
+
+.stepItem {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.stepNumber {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* Preferences Step */
+.preferencesStep {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.settingsSection {
+  margin-bottom: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--ant-bg-elevated);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s;
+}
+
+.settingsSection:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sectionIcon {
+  font-size: 20px;
+  color: var(--ant-color-primary);
+}
+
+/* Ollama Step */
+.ollamaStep {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .card {
+    max-width: 1000px;
+    padding: 32px;
+  }
+  
+  .welcomeCards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .card {
+    max-width: 800px;
+  }
+  
+  .welcomeCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    padding: 24px 16px;
+  }
+
+  .welcomeCards {
+    grid-template-columns: 1fr;
+  }
+
+  .stepsContent {
+    padding: 16px;
+  }
+  
+  .form {
+    max-width: 100%;
+  }
+  
+  .profileStep,
+  .ollamaStep,
+  .preferencesStep {
+    max-width: 100%;
+    padding: 0 16px;
+  }
+}
+
+.modelsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.modelCard {
+  background: var(--ant-bg-elevated);
+  border: 1px solid var(--ant-color-border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modelCard:hover {
+  border-color: var(--ant-primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.modelCardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.noModels {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px;
+  background: var(--ant-bg-elevated);
+  border: 1px dashed var(--ant-color-border);
+  border-radius: 8px;
+}
+
+/* Enhanced Steps */
+.customSteps {
+  margin-bottom: 32px;
+  padding: 0 16px;
+}
+
+.customSteps :global(.ant-steps-item-icon) {
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 18px;
+  transition: all 0.3s;
+}
+
+.customSteps :global(.ant-steps-item-active .ant-steps-item-icon) {
+  box-shadow: 0 0 0 4px var(--ant-color-primary-1);
+}
+
+.customSteps :global(.ant-steps-item-finish .ant-steps-item-icon) {
+  background-color: var(--ant-color-success);
+  border-color: var(--ant-color-success);
+}
+
+/* Enhanced Buttons */
+.customButton {
+  min-width: 120px;
+  height: 44px;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: all 0.3s;
+}
+
+.customButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.customButton:active {
+  transform: translateY(0);
+}
+
+/* Enhanced Form Inputs */
+.customInput, 
+.customSelect {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.customInput:focus,
+.customSelect:focus {
+  box-shadow: 0 0 0 2px var(--ant-color-primary-1);
+}
+
+/* Enhanced Card */
+.card {
+  background: var(--ant-bg-elevated);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border: none;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .card {
+    border-radius: 8px;
+  }
+  
+  .customSteps {
+    margin-bottom: 24px;
+  }
+  
+  .customSteps :global(.ant-steps-item-icon) {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    font-size: 16px;
+  }
+  
+  .profileStep,
+  .preferencesStep {
+    padding: 8px 0;
+  }
+  
+  .customButton {
+    min-width: 100px;
+    height: 40px;
+    font-size: 14px;
+  }
+} 

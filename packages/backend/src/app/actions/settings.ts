@@ -6,7 +6,7 @@ import { defaultSettings } from '@/lib/settings';
 import { Settings } from '@/types/settings';
 
 import { getCurrentUser } from './user';
-import { createSuccessResponse, createErrorResponse } from '@/lib/error-handler';
+import { createSuccessResponse, createErrorResponse } from '@/lib/response-handler';
 
 
 
@@ -19,32 +19,27 @@ export async function saveSettings(settings: Partial<Settings>) {
       return createErrorResponse('User not found');
     }
 
-    const existingSettings = await prisma.settings.findFirst({
+    // const existingSettings = await prisma.settings.findFirst({
+    //   where: {
+    //     userId: user.id
+    //   }
+    // });
+
+    // Remove user property, id, and userId from settings to avoid type conflicts
+    const { user: _, id: __, userId: ___, ...settingsData } = settings;
+    console.log(settingsData);
+    const result = await prisma.settings.upsert({
       where: {
         userId: user.id
+      },
+      create: {
+        ...settingsData,
+        userId: user.id
+      },
+      update: {
+        ...settingsData
       }
     });
-
-    // Remove user property from settings to avoid type conflicts
-    const { user: _, ...settingsData } = settings;
-    
-    let result;
-    if (existingSettings) {
-      result = await prisma.settings.update({
-        where: { id: existingSettings.id },
-        data: {
-          ...settingsData,
-          userId: user.id
-        }
-      });
-    } else {
-      result = await prisma.settings.create({
-        data: {
-          ...settingsData,
-          userId: user.id
-        }
-      });
-    }
 
     revalidatePath('/settings');
     return createSuccessResponse(result);

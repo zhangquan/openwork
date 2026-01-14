@@ -1,0 +1,65 @@
+.listContainer {
+  width: 100%;
+}
+
+.list {
+  margin-bottom: 16px;
+}
+
+.list :global(.ant-list-item) {
+  padding: 16px !important;
+  position: relative;
+}
+
+.list :global(.ant-list-item:hover) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+.list :global(.ant-list-item-meta-title) {
+  margin-bottom: 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.list :global(.ant-list-item-meta-description) {
+  color: rgba(0, 0, 0, 0.45) !important;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.scoreTag {
+  margin-left: 8px;
+  font-size: 12px;
+}
+
+.summary {
+  margin-bottom: 8px;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.metaInfo {
+  color: rgba(0, 0, 0, 0.45);
+  font-size: 12px;
+}
+
+/* Hide actions by default */
+.actionContainer {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 4px 8px;
+  z-index: 1;
+}
+
+/* Show actions on hover */
+.list :global(.ant-list-item:hover) .actionContainer {
+  opacity: 1;
+} 

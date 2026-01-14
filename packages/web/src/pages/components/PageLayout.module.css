@@ -1,0 +1,27 @@
+.layout {
+  min-height: 100vh;
+}
+
+.header {
+
+
+  width: 100%;
+  z-index: 1;
+  padding: 0;
+  background: #fff;
+
+ 
+}
+
+.header :global(.ant-layout-header) {
+  background: transparent;
+  padding: 0;
+  height: 64px;
+  line-height: 64px;
+}
+
+.content {
+  padding: 24px;
+  background: #fff;
+  min-height: calc(100vh - 64px);
+} 

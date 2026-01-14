@@ -1,0 +1,200 @@
+.container {
+  margin: 0 auto;
+  background-color: #fff;
+}
+
+.form {
+  background: white;
+  padding: 24px;
+
+}
+
+.editorWrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.editorContainer {
+
+  background: white;
+}
+
+.wrapper {
+
+  min-height: 300px;
+}
+
+.toolbar {
+  border: none !important;
+  border-bottom: 1px solid #d9d9d9 !important;
+  background: #fafafa !important;
+  margin-bottom: 0 !important;
+  padding: 8px !important;
+}
+
+.toolbar :global(.rdw-option-wrapper) {
+  border: 1px solid #d9d9d9;
+  padding: 5px;
+  min-width: 25px;
+  height: 25px;
+  border-radius: 2px;
+  margin: 0 4px;
+  background: white;
+  cursor: pointer;
+}
+
+.toolbar :global(.rdw-option-wrapper:hover) {
+  box-shadow: 1px 1px 0px #bfbfbf;
+  background: #f0f0f0;
+}
+
+.toolbar :global(.rdw-option-active) {
+  box-shadow: 1px 1px 0px #bfbfbf inset;
+  background: #e6f7ff;
+  border-color: #1890ff;
+}
+
+.editor {
+  padding: 16px !important;
+  min-height: 300px !important;
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+}
+
+.editor :global(.public-DraftStyleDefault-block) {
+  margin: 0.5em 0;
+}
+
+.editor :global(.public-DraftEditor-content) {
+  min-height: 300px;
+}
+
+.markdownEditor {
+  min-height: 300px;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+  border: none;
+  resize: none;
+}
+
+.richEditor {
+  min-height: 400px;
+}
+.richEditor :global(.aie-container ) {
+  border: none;
+  min-height: 600px;
+}
+
+/* AI-specific styles */
+.aiToolbar {
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+.aiButton {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.aiButton:hover {
+  background: #f0f0f0;
+  border-color: #40a9ff;
+}
+
+.aiButton:active {
+  background: #e6f7ff;
+  border-color: #1890ff;
+}
+
+.aiSuggestionPanel {
+  position: absolute;
+  right: -320px;
+  top: 0;
+  width: 300px;
+  background: white;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+}
+
+.aiSuggestionPanel h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.aiSuggestionList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aiSuggestionItem {
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.aiSuggestionItem:hover {
+  background: #f0f0f0;
+}
+
+/* Form controls styling */
+.form :global(.ant-form-item-label) {
+  padding-bottom: 8px;
+}
+
+.form :global(.ant-form-item-label > label) {
+  font-size: 14px;
+  font-weight: 500;
+  color: #262626;
+}
+
+.form :global(.ant-input) {
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.form :global(.ant-input:hover) {
+  border-color: #40a9ff;
+}
+
+.form :global(.ant-input:focus) {
+  border-color: #1890ff;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+}
+
+.form :global(.ant-btn) {
+  height: 36px;
+  padding: 0 20px;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.form :global(.ant-btn-primary) {
+  background: #1890ff;
+  border-color: #1890ff;
+}
+
+.form :global(.ant-btn-primary:hover) {
+  background: #40a9ff;
+  border-color: #40a9ff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.25);
+} 

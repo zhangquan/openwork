@@ -1,0 +1,29 @@
+{
+  "UPLOAD_DIR": "storage/file",
+  "MAX_FILE_SIZE": 5242880,
+  "SUPPORTED_FILE_TYPES": ["pdf", "docx", "txt", "md", "doc"],
+  "FILE_TYPE_MAP": {
+    ".txt": "txt",
+    ".md": "md",
+    ".json": "json",
+    ".csv": "csv",
+    ".xml": "xml",
+    ".html": "html",
+    ".htm": "html",
+    ".doc": "doc",
+    ".docx": "docx",
+    ".pdf": "pdf"
+  },
+  "MIME_TYPE_MAP": {
+    "txt": "text/plain",
+    "md": "text/markdown",
+    "json": "application/json",
+    "csv": "text/csv",
+    "xml": "application/xml",
+    "html": "text/html",
+    "htm": "text/html",
+    "doc": "application/msword",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pdf": "application/pdf"
+  }
+} 
